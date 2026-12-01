@@ -25,7 +25,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # enablement tries to turn Pages on. The default Actions token cannot
+      # create a site (that needs administration), so a first run may warn
+      # here and still publish if Pages is already set to GitHub Actions.
       - name: Configure GitHub Pages
+        id: pages
+        continue-on-error: true
         uses: actions/configure-pages@v5
         with:
           enablement: true
