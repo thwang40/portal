@@ -58,4 +58,12 @@ python3 -m http.server 4173
 
 ## 部署
 
-`.github/workflows/pages.yml` 在推上 `main` 時執行：用 `actions/configure-pages`（`enablement: true`）開啟 Pages，再把網站部署出去。網站設了 `noindex`，不會希望被搜尋引擎收錄。
+`.github/workflows/pages.yml` 在推上 `main` 時執行。它會呼叫 `actions/configure-pages`，並帶 `enablement: true`，試著把 GitHub Pages 打開，再把網站部署出去。網站設了 `noindex`，不會希望被搜尋引擎收錄。
+
+GitHub 不允許 Actions 內建的 `GITHUB_TOKEN` 第一次建立 Pages 站台（需要倉庫管理員權限）。若 Actions 失敗並寫著 `Ensure GitHub Pages has been enabled`，只要做一次：
+
+1. 打開 <https://github.com/thwang40/portal/settings/pages>
+2. Build and deployment 的 Source 選 **GitHub Actions**，儲存
+3. 到 Actions 把「Deploy GitHub Pages」重跑，或再推一次 `main`
+
+之後每次推上 `main` 都會自動更新 <https://thwang40.github.io/portal/>。
