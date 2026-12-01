@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="description" content="綜漢的個人入口，集中打開語言學習、商業學習與地理探索 App。">
+  <meta name="description" content="綜漢的個人入口。">
   <meta name="theme-color" content="#013438">
   <meta name="color-scheme" content="light">
   <meta name="format-detection" content="telephone=no">
@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="is-booting">
   <div class="shell">
     <header class="mast">
       <div class="brand">
@@ -35,35 +35,54 @@
           <h1>綜漢</h1>
         </div>
       </div>
-      <p class="lede">語言、商業與地理。點一張卡片，就在新分頁打開。</p>
+      <button id="lock-btn" class="lock-btn" type="button" hidden>鎖定</button>
     </header>
 
-    <div class="tools">
-      <form class="search" role="search" action="#">
-        <label class="sr-only" for="q">搜尋 App</label>
-        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="11" cy="11" r="6.25" fill="none" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <input id="q" type="search" placeholder="搜尋名稱、說明或分類" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-        <button id="clear" class="clear" type="button" hidden>清除</button>
-      </form>
-      <div id="chips" class="chips" role="toolbar" aria-label="依分類篩選"></div>
-      <p id="summary" class="summary" aria-live="polite"></p>
-    </div>
+    <section id="gate" class="gate" aria-label="入口鎖定">
+      <div class="gate-card">
+        <h2 class="gate-title">請輸入密碼</h2>
+        <p id="gate-status" class="gate-status">正在確認連線…</p>
+        <form id="unlock-form" class="unlock-form" hidden>
+          <label class="field-label" for="password">密碼</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="off" autocorrect="off">
+          <label class="remember" for="remember">
+            <input id="remember" name="remember" type="checkbox">
+            <span>在這台裝置記住，下次不必再輸入</span>
+          </label>
+          <button type="submit" class="unlock-btn" id="unlock-btn">開啟</button>
+          <p id="gate-error" class="gate-error" role="alert" hidden>密碼不正確</p>
+        </form>
+      </div>
+    </section>
 
-    <main id="catalog" aria-label="App 列表">
-      <p class="loading">正在打開入口…</p>
-    </main>
+    <div id="suite" hidden>
+      <p class="lede">點一張卡片，就在新分頁打開。</p>
+      <div class="tools">
+        <form class="search" role="search" action="#">
+          <label class="sr-only" for="q">搜尋 App</label>
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.25" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <input id="q" type="search" placeholder="搜尋名稱、說明或分類" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <button id="clear" class="clear" type="button" hidden>清除</button>
+        </form>
+        <div id="chips" class="chips" role="toolbar" aria-label="依分類篩選"></div>
+        <p id="summary" class="summary" aria-live="polite"></p>
+      </div>
+
+      <main id="catalog" aria-label="App 列表">
+        <p class="loading">正在打開入口…</p>
+      </main>
+    </div>
 
     <footer class="foot">
       <p>綜漢 · thwang40</p>
     </footer>
   </div>
   <noscript>
-    <p class="noscript">這個入口需要 JavaScript 才能列出 App。</p>
+    <p class="noscript">這個入口需要 JavaScript，並在瀏覽器裡輸入密碼後才能開啟。</p>
   </noscript>
-  <script src="apps.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

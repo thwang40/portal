@@ -38,8 +38,12 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site/icons
-          cp index.html styles.css app.js apps.js manifest.webmanifest sw.js favicon.svg .nojekyll _site/
+          cp index.html styles.css app.js apps.enc.json manifest.webmanifest sw.js favicon.svg .nojekyll _site/
           cp icons/* _site/icons/
+          if grep -R -F -e 'pages.dev' -e 'nh-study' -e 'sn-ceo' -e 'world-globe' _site; then
+            echo "Plaintext app data must not be deployed." >&2
+            exit 1
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

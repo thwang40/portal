@@ -1,2 +1,5 @@
 _site/
 .DS_Store
+apps.js
+apps.source.json
+*.source.json

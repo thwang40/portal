@@ -1,11 +1,11 @@
-/* 入口的殼層快取。改預載清單時把 CACHE 版本號加一。 */
-const CACHE = "portal-v2";
+/* 入口的殼層快取。改預載清單或加密資料格式時把 CACHE 版本號加一。 */
+const CACHE = "portal-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
-  "./apps.js",
+  "./apps.enc.json",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./icons/icon-192.png",
