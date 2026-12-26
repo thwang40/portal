@@ -64,7 +64,7 @@
     </section>
 
     <div id="suite" hidden>
-      <p class="lede">點一張卡片，就在新分頁打開。進度只讀取，不會改動各 App 的紀錄。</p>
+      <p class="lede">點卡片查看學習進度，右上角 ↗ 可直接打開 App。進度只讀取，不會改動各 App 的紀錄。</p>
       <section id="overview" class="overview" aria-label="學習總覽">
         <div class="overview-main">
           <p class="overview-kicker">學習總覽</p>
@@ -95,6 +95,17 @@
     <footer class="foot">
       <p>綜漢 · thwang40</p>
     </footer>
+  </div>
+
+  <div id="detail-root" class="detail-root" hidden>
+    <div class="detail-backdrop" data-detail-close></div>
+    <div id="detail-modal" class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" tabindex="-1">
+      <div class="detail-toolbar">
+        <p class="detail-kicker">學習進度</p>
+        <button id="detail-close" class="detail-close" type="button">關閉</button>
+      </div>
+      <div id="detail-body" class="detail-body"></div>
+    </div>
   </div>
   <noscript>
     <p class="noscript">這個入口需要 JavaScript，並在瀏覽器裡輸入密碼後才能開啟。</p>

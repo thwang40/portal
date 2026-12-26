@@ -34,12 +34,18 @@
   const overviewStats = document.querySelector("#overview-stats");
   const overviewRecent = document.querySelector("#overview-recent");
   const overviewSync = document.querySelector("#overview-sync");
+  const detailRoot = document.querySelector("#detail-root");
+  const detailModal = document.querySelector("#detail-modal");
+  const detailBody = document.querySelector("#detail-body");
+  const detailClose = document.querySelector("#detail-close");
 
   let envelope = null;
   let portal = null;
   const view = { query: "", category: "all" };
   let refreshTimer = 0;
   let cloudStarted = false;
+  let detailApp = null;
+  let detailFocus = null;
 
   function bytesToB64(bytes) {
     let bin = "";
@@ -294,6 +300,7 @@
     overviewStats.textContent = "";
     overviewRecent.textContent = "";
     overviewSync.textContent = "";
+    closeDetail();
     syncBar.hidden = true;
     input.value = "";
     clearBtn.hidden = true;
@@ -510,16 +517,7 @@
       inputEl.focus();
     }
 
-    function makeCard(app) {
-      const card = document.createElement("article");
-      card.className = "card";
-
-      const link = document.createElement("a");
-      link.className = "card-link";
-      link.href = String(app.url);
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-
+    function makeIcon(app) {
       const icon = document.createElement("span");
       icon.className = "icon";
       const letter = document.createElement("span");
@@ -545,6 +543,32 @@
       } else {
         letter.hidden = false;
       }
+      return icon;
+    }
+
+    function makeOpenLink(app) {
+      const link = document.createElement("a");
+      link.className = "card-open";
+      link.href = String(app.url);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", "開啟 " + app.name);
+      link.append(externalMark());
+      link.addEventListener("click", (event) => {
+        event.stopPropagation();
+      });
+      return link;
+    }
+
+    function makeCard(app) {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.tabIndex = 0;
+      card.setAttribute("aria-haspopup", "dialog");
+      card.setAttribute("aria-label", app.name + "，查看學習進度");
+
+      const main = document.createElement("div");
+      main.className = "card-link";
 
       const body = document.createElement("span");
       body.className = "body";
@@ -554,12 +578,23 @@
       const desc = document.createElement("span");
       desc.className = "desc";
       desc.textContent = String(app.description || "");
-      const opened = document.createElement("span");
-      opened.className = "sr-only";
-      opened.textContent = "（在新分頁開啟）";
-      body.append(name, desc, opened);
-      link.append(icon, body, externalMark());
-      card.append(link, makeProgress(app));
+      const hint = document.createElement("span");
+      hint.className = "sr-only";
+      hint.textContent = "（查看學習進度）";
+      body.append(name, desc, hint);
+      main.append(makeIcon(app), body);
+      card.append(main, makeOpenLink(app), makeProgress(app));
+
+      card.addEventListener("click", (event) => {
+        if (event.target.closest("a, button, textarea, input, form, label")) return;
+        openDetail(app, card);
+      });
+      card.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        if (event.target !== card) return;
+        event.preventDefault();
+        openDetail(app, card);
+      });
       return card;
     }
 
@@ -688,7 +723,7 @@
       render();
     }
 
-    return { mount, render };
+    return { mount, render, categoryName };
   }
 
   function cloudState() {
@@ -710,6 +745,287 @@
   function refreshProgress() {
     paintSyncBar();
     if (portal) portal.render();
+    if (detailApp) renderDetail();
+  }
+
+  function closeDetail() {
+    detailApp = null;
+    if (detailRoot) detailRoot.hidden = true;
+    document.body.classList.remove("has-detail");
+    if (detailFocus && typeof detailFocus.focus === "function") detailFocus.focus();
+    detailFocus = null;
+  }
+
+  function openAppButton(app) {
+    const link = document.createElement("a");
+    link.className = "detail-open";
+    link.href = String(app.url);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "開啟 App ↗";
+    return link;
+  }
+
+  function addMeter(parent, done, total, percent, label) {
+    const meter = document.createElement("div");
+    meter.className = "meter detail-meter";
+    const bar = document.createElement("div");
+    bar.className = "meter-bar";
+    bar.setAttribute("role", "progressbar");
+    bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", String(total || 0));
+    bar.setAttribute("aria-valuenow", String(done || 0));
+    const fill = document.createElement("span");
+    fill.style.width = (percent || 0) + "%";
+    bar.append(fill);
+    const ratio = document.createElement("p");
+    ratio.className = "meter-ratio";
+    ratio.textContent = (label ? label + " " : "") + done + " / " + total + "（" + (percent || 0) + "%）";
+    meter.append(bar, ratio);
+    parent.append(meter);
+  }
+
+  function addStats(parent, stats) {
+    if (!stats || !stats.length) return;
+    const grid = document.createElement("dl");
+    grid.className = "detail-stats";
+    for (const item of stats) {
+      const wrap = document.createElement("div");
+      const dt = document.createElement("dt");
+      dt.textContent = item.label;
+      const dd = document.createElement("dd");
+      dd.textContent = item.value;
+      wrap.append(dt, dd);
+      grid.append(wrap);
+    }
+    parent.append(grid);
+  }
+
+  function addList(parent, list) {
+    if (!list) return;
+    const section = document.createElement("section");
+    section.className = "detail-section";
+    const title = document.createElement("h3");
+    title.textContent = list.title;
+    section.append(title);
+    if (!list.items || !list.items.length) {
+      const empty = document.createElement("p");
+      empty.className = "detail-empty";
+      empty.textContent = list.empty || "尚無紀錄";
+      section.append(empty);
+    } else {
+      const ul = document.createElement("ul");
+      ul.className = "detail-list";
+      for (const item of list.items) {
+        const li = document.createElement("li");
+        const text = document.createElement("span");
+        text.textContent = item.text;
+        li.append(text);
+        if (item.meta) {
+          const meta = document.createElement("em");
+          meta.textContent = item.meta;
+          li.append(meta);
+        }
+        ul.append(li);
+      }
+      section.append(ul);
+    }
+    parent.append(section);
+  }
+
+  function addTags(parent, tags) {
+    if (!tags) return;
+    const section = document.createElement("section");
+    section.className = "detail-section";
+    const title = document.createElement("h3");
+    title.textContent = tags.title;
+    section.append(title);
+    if (!tags.items || !tags.items.length) {
+      const empty = document.createElement("p");
+      empty.className = "detail-empty";
+      empty.textContent = tags.empty || "尚無紀錄";
+      section.append(empty);
+      parent.append(section);
+      return;
+    }
+    const wrap = document.createElement("div");
+    wrap.className = "detail-tags";
+    const preview = tags.preview || tags.items.length;
+    const paint = (limit) => {
+      wrap.replaceChildren();
+      tags.items.slice(0, limit).forEach((item) => {
+        const chip = document.createElement("span");
+        chip.className = "detail-tag";
+        chip.textContent = item;
+        wrap.append(chip);
+      });
+    };
+    paint(Math.min(preview, tags.items.length));
+    section.append(wrap);
+    if (tags.items.length > preview) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "detail-more";
+      more.textContent = "展開全部 " + tags.items.length + " 個";
+      more.addEventListener("click", () => {
+        paint(tags.items.length);
+        more.remove();
+      });
+      section.append(more);
+    }
+    parent.append(section);
+  }
+
+  function renderDetail() {
+    if (!detailApp || !window.PortalProgress || !detailBody) return;
+    const app = detailApp;
+    const detail = window.PortalProgress.detailFor(app, {
+      signedIn: cloudState().signedIn,
+    });
+    const info = detail.progress;
+    detailBody.replaceChildren();
+
+    const head = document.createElement("div");
+    head.className = "detail-head";
+    const icon = document.createElement("span");
+    icon.className = "icon";
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = initial(app.name);
+    letter.style.background = colorFor(app.name);
+    icon.append(letter);
+    const iconUrl = String(app.icon || "").trim();
+    if (iconUrl) {
+      const img = document.createElement("img");
+      img.alt = "";
+      img.width = 56;
+      img.height = 56;
+      img.addEventListener("error", () => {
+        img.remove();
+        letter.hidden = false;
+      });
+      letter.hidden = true;
+      img.src = iconUrl;
+      icon.append(img);
+    }
+    const meta = document.createElement("div");
+    meta.className = "detail-meta";
+    const title = document.createElement("h2");
+    title.id = "detail-title";
+    title.textContent = String(app.name);
+    const sub = document.createElement("p");
+    sub.className = "detail-sub";
+    const category = portal && portal.categoryName ? portal.categoryName(app.category) : "";
+    sub.textContent = [category, detail.sourceLabel, detail.lastActivity ? "最近活動 " + detail.lastActivity : ""]
+      .filter(Boolean)
+      .join(" · ");
+    meta.append(title, sub);
+    head.append(icon, meta, openAppButton(app));
+    detailBody.append(head);
+
+    if (info.tracked && !info.needsSignIn) {
+      addMeter(detailBody, info.done || 0, info.total || 0, info.percent || 0);
+    } else if (info.empty) {
+      const empty = document.createElement("p");
+      empty.className = "detail-empty";
+      empty.textContent = info.emptyLabel || "尚未開始";
+      detailBody.append(empty);
+    }
+
+    if (detail.hint) {
+      const hint = document.createElement("p");
+      hint.className = "detail-hint";
+      hint.textContent = detail.hint;
+      detailBody.append(hint);
+    }
+
+    if (detail.needsSignIn || info.needsSignIn) {
+      const sign = document.createElement("button");
+      sign.type = "button";
+      sign.className = "detail-signin";
+      sign.textContent = detail.signInLabel || "Google 登入同步進度";
+      sign.addEventListener("click", () => {
+        if (window.PortalCloud) window.PortalCloud.signIn();
+      });
+      detailBody.append(sign);
+    }
+
+    if (detail.meters) {
+      const block = document.createElement("section");
+      block.className = "detail-section";
+      const heading = document.createElement("h3");
+      heading.textContent = "各語言進度";
+      block.append(heading);
+      detail.meters.forEach((meter) => addMeter(block, meter.done, meter.total, meter.percent, meter.label));
+      detailBody.append(block);
+    }
+
+    addStats(detailBody, detail.stats);
+
+    if (detail.modules) {
+      const block = document.createElement("section");
+      block.className = "detail-section";
+      const heading = document.createElement("h3");
+      heading.textContent = "模組進度";
+      block.append(heading);
+      detail.modules.forEach((mod) => {
+        const row = document.createElement("div");
+        row.className = "detail-module";
+        const name = document.createElement("p");
+        name.className = "detail-module-name";
+        name.textContent = mod.name + " · " + mod.percent + "%";
+        row.append(name);
+        addMeter(row, mod.percent, 100, mod.percent);
+        const extra = document.createElement("p");
+        extra.className = "detail-module-meta";
+        extra.textContent = mod.practice + " · " + mod.quiz;
+        row.append(extra);
+        block.append(row);
+      });
+      detailBody.append(block);
+    }
+
+    addTags(detailBody, detail.tags);
+    (detail.lists || []).forEach((list) => addList(detailBody, list));
+
+    const noteSection = document.createElement("section");
+    noteSection.className = "detail-section";
+    const noteTitle = document.createElement("h3");
+    noteTitle.textContent = "備註 / 學到哪";
+    const form = document.createElement("form");
+    form.className = "note-form";
+    const inputEl = document.createElement("textarea");
+    inputEl.rows = 3;
+    inputEl.maxLength = 200;
+    inputEl.value = window.PortalProgress.readNotes()[window.PortalProgress.noteId(app)] || "";
+    inputEl.placeholder = "例如：學到第 13 課、下次從器官註記繼續";
+    const save = document.createElement("button");
+    save.type = "submit";
+    save.className = "note-save";
+    save.textContent = "儲存備註";
+    form.append(inputEl, save);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      window.PortalProgress.writeNote(window.PortalProgress.noteId(app), inputEl.value);
+      if (portal) portal.render();
+      renderDetail();
+    });
+    noteSection.append(noteTitle, form);
+    detailBody.append(noteSection);
+
+    const foot = document.createElement("div");
+    foot.className = "detail-foot";
+    foot.append(openAppButton(app));
+    detailBody.append(foot);
+  }
+
+  function openDetail(app, trigger) {
+    detailApp = app;
+    detailFocus = trigger || document.activeElement;
+    detailRoot.hidden = false;
+    document.body.classList.add("has-detail");
+    renderDetail();
+    detailModal.focus();
   }
 
   function scheduleRefresh() {
@@ -724,6 +1040,7 @@
       window.PortalCloud.onChange(() => {
         paintSyncBar();
         if (portal) portal.render();
+        if (detailApp) renderDetail();
       });
     }
     window.PortalCloud.start().then(() => {
@@ -759,6 +1076,16 @@
     if (!gateError.hidden) clearError();
   });
   lockBtn.addEventListener("click", lockNow);
+  detailClose.addEventListener("click", closeDetail);
+  detailRoot.addEventListener("click", (event) => {
+    if (event.target.closest("[data-detail-close]")) closeDetail();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && detailApp) {
+      event.preventDefault();
+      closeDetail();
+    }
+  });
   syncIn.addEventListener("click", () => {
     if (window.PortalCloud) window.PortalCloud.signIn();
   });
