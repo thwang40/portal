@@ -26,10 +26,20 @@
   const input = document.querySelector("#q");
   const clearBtn = document.querySelector("#clear");
   const summary = document.querySelector("#summary");
+  const syncBar = document.querySelector("#sync-bar");
+  const syncStatus = document.querySelector("#sync-status");
+  const syncIn = document.querySelector("#sync-in");
+  const syncOut = document.querySelector("#sync-out");
+  const syncRefresh = document.querySelector("#sync-refresh");
+  const overviewStats = document.querySelector("#overview-stats");
+  const overviewRecent = document.querySelector("#overview-recent");
+  const overviewSync = document.querySelector("#overview-sync");
 
   let envelope = null;
   let portal = null;
   const view = { query: "", category: "all" };
+  let refreshTimer = 0;
+  let cloudStarted = false;
 
   function bytesToB64(bytes) {
     let bin = "";
@@ -218,7 +228,10 @@
     gate.hidden = true;
     suite.hidden = false;
     lockBtn.hidden = false;
+    syncBar.hidden = false;
     portal.mount();
+    startCloud();
+    refreshProgress();
   }
 
   async function tryRemembered() {
@@ -278,6 +291,10 @@
     chips.replaceChildren();
     catalog.replaceChildren();
     summary.textContent = "";
+    overviewStats.textContent = "";
+    overviewRecent.textContent = "";
+    overviewSync.textContent = "";
+    syncBar.hidden = true;
     input.value = "";
     clearBtn.hidden = true;
     rememberInput.checked = false;
@@ -353,14 +370,152 @@
       if (view.category !== "all" && String(app.category) !== view.category) return false;
       const query = norm(view.query);
       if (!query) return true;
-      return [app.name, app.description, categoryName(app.category)].some((value) =>
+      const note = noteText(app);
+      return [app.name, app.description, categoryName(app.category), note].some((value) =>
         norm(value).includes(query)
       );
     }
 
+    function cloudState() {
+      return window.PortalCloud ? window.PortalCloud.getState() : { signedIn: false };
+    }
+
+    function noteText(app) {
+      if (!window.PortalProgress) return "";
+      const notes = window.PortalProgress.readNotes();
+      return String(notes[window.PortalProgress.noteId(app)] || "");
+    }
+
+    function stopCardNav(event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    function stopCardBubble(event) {
+      event.stopPropagation();
+    }
+
+    function makeProgress(app) {
+      const wrap = document.createElement("div");
+      wrap.className = "progress";
+      if (!window.PortalProgress) return wrap;
+      const info = window.PortalProgress.progressFor(app, {
+        signedIn: cloudState().signedIn,
+      });
+      if (!info.tracked) return wrap;
+
+      if (info.needsSignIn) {
+        const prompt = document.createElement("button");
+        prompt.type = "button";
+        prompt.className = "sync-prompt";
+        prompt.textContent = "登入雲端同步以顯示進度";
+        prompt.addEventListener("click", (event) => {
+          stopCardNav(event);
+          if (window.PortalCloud) window.PortalCloud.signIn();
+        });
+        wrap.append(prompt);
+      } else if (info.empty) {
+        const empty = document.createElement("p");
+        empty.className = "progress-empty";
+        empty.textContent = info.emptyLabel || "尚未開始";
+        wrap.append(empty);
+      } else {
+        const meter = document.createElement("div");
+        meter.className = "meter";
+        const bar = document.createElement("div");
+        bar.className = "meter-bar";
+        bar.setAttribute("role", "progressbar");
+        bar.setAttribute("aria-valuemin", "0");
+        bar.setAttribute("aria-valuemax", String(info.total || 0));
+        bar.setAttribute("aria-valuenow", String(info.done || 0));
+        const fill = document.createElement("span");
+        fill.style.width = info.percent + "%";
+        bar.append(fill);
+        const ratio = document.createElement("p");
+        ratio.className = "meter-ratio";
+        ratio.textContent = info.ratio + "（" + info.percent + "%）";
+        meter.append(bar, ratio);
+        wrap.append(meter);
+
+        if (info.chips && info.chips.length) {
+          const chipsRow = document.createElement("p");
+          chipsRow.className = "lang-chips";
+          chipsRow.textContent = info.chips.join(" · ");
+          wrap.append(chipsRow);
+        } else if (info.detail) {
+          const detail = document.createElement("p");
+          detail.className = "progress-detail";
+          detail.textContent = info.detail;
+          wrap.append(detail);
+        }
+
+        const pos = document.createElement("p");
+        pos.className = "progress-pos";
+        pos.textContent = "學到哪：" + (info.position || "已有學習紀錄");
+        wrap.append(pos);
+      }
+
+      const note = noteText(app);
+      const noteRow = document.createElement("div");
+      noteRow.className = "note-row";
+      const noteTextEl = document.createElement("p");
+      noteTextEl.className = "note-text";
+      noteTextEl.textContent = note ? "備註：" + note : "備註 / 學到哪";
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.className = "note-edit";
+      edit.textContent = note ? "修改" : "編輯";
+      edit.addEventListener("click", (event) => {
+        stopCardNav(event);
+        openNoteEditor(app, wrap);
+      });
+      noteRow.append(noteTextEl, edit);
+      wrap.append(noteRow);
+      return wrap;
+    }
+
+    function openNoteEditor(app, wrap) {
+      if (wrap.querySelector(".note-form")) return;
+      const form = document.createElement("form");
+      form.className = "note-form";
+      const inputEl = document.createElement("textarea");
+      inputEl.rows = 2;
+      inputEl.maxLength = 200;
+      inputEl.value = noteText(app);
+      inputEl.placeholder = "例如：學到第 13 課、下次從器官註記繼續";
+      const actions = document.createElement("div");
+      actions.className = "note-actions";
+      const save = document.createElement("button");
+      save.type = "submit";
+      save.className = "note-save";
+      save.textContent = "儲存";
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "note-cancel";
+      cancel.textContent = "取消";
+      actions.append(save, cancel);
+      form.append(inputEl, actions);
+      form.addEventListener("click", stopCardBubble);
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        window.PortalProgress.writeNote(window.PortalProgress.noteId(app), inputEl.value);
+        render();
+      });
+      cancel.addEventListener("click", (event) => {
+        stopCardNav(event);
+        form.remove();
+      });
+      wrap.append(form);
+      inputEl.focus();
+    }
+
     function makeCard(app) {
+      const card = document.createElement("article");
+      card.className = "card";
+
       const link = document.createElement("a");
-      link.className = "card";
+      link.className = "card-link";
       link.href = String(app.url);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
@@ -404,12 +559,27 @@
       opened.textContent = "（在新分頁開啟）";
       body.append(name, desc, opened);
       link.append(icon, body, externalMark());
-      return link;
+      card.append(link, makeProgress(app));
+      return card;
+    }
+
+    function renderOverview() {
+      if (!window.PortalProgress) return;
+      const stats = window.PortalProgress.summarize(apps, { signedIn: cloudState().signedIn });
+      overviewStats.textContent = "已完成 " + stats.completed + " 項學習進度";
+      overviewRecent.textContent = stats.recentName
+        ? "最近學習：" + stats.recentName + (stats.recentAt ? " · " + window.PortalProgress.formatTime(stats.recentAt) : "")
+        : "最近學習：尚無紀錄";
+      const cloud = cloudState();
+      if (cloud.loading) overviewSync.textContent = "正在讀取雲端進度…";
+      else if (cloud.signedIn) overviewSync.textContent = "雲端已連線" + (cloud.email ? " · " + cloud.email : "");
+      else overviewSync.textContent = "本機進度可立即顯示，登入後可同步雲端";
     }
 
     function render() {
       const visible = apps.filter(matches);
       summary.textContent = visible.length + " 個 App";
+      renderOverview();
       catalog.replaceChildren();
 
       if (!visible.length) {
@@ -521,6 +691,47 @@
     return { mount, render };
   }
 
+  function cloudState() {
+    return window.PortalCloud ? window.PortalCloud.getState() : { signedIn: false, loading: false };
+  }
+
+  function paintSyncBar() {
+    const cloud = cloudState();
+    if (cloud.loading) syncStatus.textContent = "正在同步…";
+    else if (cloud.error) syncStatus.textContent = cloud.error;
+    else if (cloud.signedIn) syncStatus.textContent = cloud.email || "雲端已登入";
+    else syncStatus.textContent = "雲端未登入";
+    syncIn.hidden = cloud.signedIn;
+    syncOut.hidden = !cloud.signedIn;
+    syncRefresh.hidden = !cloud.signedIn;
+    syncRefresh.disabled = Boolean(cloud.loading);
+  }
+
+  function refreshProgress() {
+    paintSyncBar();
+    if (portal) portal.render();
+  }
+
+  function scheduleRefresh() {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(refreshProgress, 80);
+  }
+
+  function startCloud() {
+    if (!window.PortalCloud) return;
+    if (!cloudStarted) {
+      cloudStarted = true;
+      window.PortalCloud.onChange(() => {
+        paintSyncBar();
+        if (portal) portal.render();
+      });
+    }
+    window.PortalCloud.start().then(() => {
+      paintSyncBar();
+      if (portal) portal.render();
+    });
+  }
+
   searchForm.addEventListener("submit", (event) => event.preventDefault());
   input.addEventListener("input", () => {
     view.query = input.value;
@@ -548,6 +759,25 @@
     if (!gateError.hidden) clearError();
   });
   lockBtn.addEventListener("click", lockNow);
+  syncIn.addEventListener("click", () => {
+    if (window.PortalCloud) window.PortalCloud.signIn();
+  });
+  syncOut.addEventListener("click", () => {
+    if (window.PortalCloud) window.PortalCloud.signOut();
+  });
+  syncRefresh.addEventListener("click", () => {
+    if (window.PortalCloud) window.PortalCloud.refresh();
+    else refreshProgress();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      scheduleRefresh();
+      if (window.PortalCloud && cloudState().signedIn) window.PortalCloud.refresh();
+    }
+  });
+  window.addEventListener("focus", scheduleRefresh);
+  window.addEventListener("storage", scheduleRefresh);
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", () => {

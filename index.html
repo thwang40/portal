@@ -35,7 +35,15 @@
           <h1>綜漢</h1>
         </div>
       </div>
-      <button id="lock-btn" class="lock-btn" type="button" hidden>鎖定</button>
+      <div class="mast-actions">
+        <div id="sync-bar" class="sync-bar" hidden>
+          <p id="sync-status" class="sync-status">雲端未登入</p>
+          <button id="sync-in" class="sync-btn" type="button">Google 登入</button>
+          <button id="sync-refresh" class="sync-btn" type="button" hidden>重新整理</button>
+          <button id="sync-out" class="sync-btn ghost" type="button" hidden>登出</button>
+        </div>
+        <button id="lock-btn" class="lock-btn" type="button" hidden>鎖定</button>
+      </div>
     </header>
 
     <section id="gate" class="gate" aria-label="入口鎖定">
@@ -56,7 +64,15 @@
     </section>
 
     <div id="suite" hidden>
-      <p class="lede">點一張卡片，就在新分頁打開。</p>
+      <p class="lede">點一張卡片，就在新分頁打開。進度只讀取，不會改動各 App 的紀錄。</p>
+      <section id="overview" class="overview" aria-label="學習總覽">
+        <div class="overview-main">
+          <p class="overview-kicker">學習總覽</p>
+          <p id="overview-stats" class="overview-stats">正在讀取進度…</p>
+          <p id="overview-recent" class="overview-recent"></p>
+        </div>
+        <p id="overview-sync" class="overview-sync">本機進度可立即顯示</p>
+      </section>
       <div class="tools">
         <form class="search" role="search" action="#">
           <label class="sr-only" for="q">搜尋 App</label>
@@ -83,6 +99,8 @@
   <noscript>
     <p class="noscript">這個入口需要 JavaScript，並在瀏覽器裡輸入密碼後才能開啟。</p>
   </noscript>
+  <script src="progress.js"></script>
+  <script src="cloud.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
