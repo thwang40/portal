@@ -63,6 +63,13 @@
       </div>
     </section>
 
+    <div id="detail-page" class="detail-page" hidden>
+      <div class="detail-nav">
+        <button id="detail-back" class="detail-back" type="button">← 返回入口</button>
+      </div>
+      <div id="detail-body" class="detail-body"></div>
+    </div>
+
     <div id="suite" hidden>
       <p class="lede">點卡片查看學習進度，右上角 ↗ 可直接打開 App。進度只讀取，不會改動各 App 的紀錄。</p>
       <section id="overview" class="overview" aria-label="學習總覽">
@@ -97,16 +104,6 @@
     </footer>
   </div>
 
-  <div id="detail-root" class="detail-root" hidden>
-    <div class="detail-backdrop" data-detail-close></div>
-    <div id="detail-modal" class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" tabindex="-1">
-      <div class="detail-toolbar">
-        <p class="detail-kicker">學習進度</p>
-        <button id="detail-close" class="detail-close" type="button">關閉</button>
-      </div>
-      <div id="detail-body" class="detail-body"></div>
-    </div>
-  </div>
   <noscript>
     <p class="noscript">這個入口需要 JavaScript，並在瀏覽器裡輸入密碼後才能開啟。</p>
   </noscript>

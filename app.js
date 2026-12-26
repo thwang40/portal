@@ -34,10 +34,9 @@
   const overviewStats = document.querySelector("#overview-stats");
   const overviewRecent = document.querySelector("#overview-recent");
   const overviewSync = document.querySelector("#overview-sync");
-  const detailRoot = document.querySelector("#detail-root");
-  const detailModal = document.querySelector("#detail-modal");
+  const detailPage = document.querySelector("#detail-page");
   const detailBody = document.querySelector("#detail-body");
-  const detailClose = document.querySelector("#detail-close");
+  const detailBack = document.querySelector("#detail-back");
 
   let envelope = null;
   let portal = null;
@@ -45,7 +44,8 @@
   let refreshTimer = 0;
   let cloudStarted = false;
   let detailApp = null;
-  let detailFocus = null;
+  let listScroll = 0;
+  let ignorePop = false;
 
   function bytesToB64(bytes) {
     let bin = "";
@@ -238,6 +238,7 @@
     portal.mount();
     startCloud();
     refreshProgress();
+    syncDetailFromLocation(false);
   }
 
   async function tryRemembered() {
@@ -300,7 +301,8 @@
     overviewStats.textContent = "";
     overviewRecent.textContent = "";
     overviewSync.textContent = "";
-    closeDetail();
+    hideDetailPage(false);
+    clearDetailHash();
     syncBar.hidden = true;
     input.value = "";
     clearBtn.hidden = true;
@@ -564,7 +566,6 @@
       const card = document.createElement("article");
       card.className = "card";
       card.tabIndex = 0;
-      card.setAttribute("aria-haspopup", "dialog");
       card.setAttribute("aria-label", app.name + "，查看學習進度");
 
       const main = document.createElement("div");
@@ -723,7 +724,11 @@
       render();
     }
 
-    return { mount, render, categoryName };
+    function findApp(key) {
+      return apps.find((app) => window.PortalProgress && window.PortalProgress.identifyApp(app) === key) || null;
+    }
+
+    return { mount, render, categoryName, findApp };
   }
 
   function cloudState() {
@@ -748,12 +753,71 @@
     if (detailApp) renderDetail();
   }
 
-  function closeDetail() {
+  function detailKeyFromHash() {
+    const hash = String(location.hash || "").replace(/^#/, "");
+    const match = hash.match(/(?:^|&)detail=([a-z0-9-]+)/i);
+    return match ? match[1] : "";
+  }
+
+  function hashWithDetail(key) {
+    const params = new URLSearchParams(String(location.hash || "").replace(/^#/, ""));
+    if (key) params.set("detail", key);
+    else params.delete("detail");
+    const text = params.toString();
+    return text ? "#" + text : "";
+  }
+
+  function clearDetailHash() {
+    if (!detailKeyFromHash()) return;
+    ignorePop = true;
+    history.replaceState(null, "", location.pathname + location.search);
+    ignorePop = false;
+  }
+
+  function hideDetailPage(restoreScroll) {
     detailApp = null;
-    if (detailRoot) detailRoot.hidden = true;
-    document.body.classList.remove("has-detail");
-    if (detailFocus && typeof detailFocus.focus === "function") detailFocus.focus();
-    detailFocus = null;
+    if (detailPage) detailPage.hidden = true;
+    if (suite && document.body.classList.contains("is-unlocked")) suite.hidden = false;
+    document.body.classList.remove("is-detail");
+    if (restoreScroll) {
+      const y = listScroll;
+      requestAnimationFrame(() => window.scrollTo(0, y));
+    }
+  }
+
+  function showDetailPage(app) {
+    detailApp = app;
+    if (suite) suite.hidden = true;
+    if (detailPage) detailPage.hidden = false;
+    document.body.classList.add("is-detail");
+    renderDetail();
+    window.scrollTo(0, 0);
+  }
+
+  function returnToList() {
+    if (detailKeyFromHash()) {
+      history.back();
+      return;
+    }
+    hideDetailPage(true);
+  }
+
+  function syncDetailFromLocation(restoreScroll) {
+    if (!portal || document.body.classList.contains("is-locked")) {
+      hideDetailPage(false);
+      return;
+    }
+    const key = detailKeyFromHash();
+    if (!key) {
+      hideDetailPage(restoreScroll);
+      return;
+    }
+    const app = portal.findApp(key);
+    if (!app) {
+      hideDetailPage(restoreScroll);
+      return;
+    }
+    showDetailPage(app);
   }
 
   function openAppButton(app) {
@@ -885,6 +949,8 @@
     const info = detail.progress;
     detailBody.replaceChildren();
 
+    const hero = document.createElement("section");
+    hero.className = "detail-hero";
     const head = document.createElement("div");
     head.className = "detail-head";
     const icon = document.createElement("span");
@@ -921,16 +987,17 @@
       .join(" · ");
     meta.append(title, sub);
     head.append(icon, meta, openAppButton(app));
-    detailBody.append(head);
+    hero.append(head);
 
     if (info.tracked && !info.needsSignIn) {
-      addMeter(detailBody, info.done || 0, info.total || 0, info.percent || 0);
+      addMeter(hero, info.done || 0, info.total || 0, info.percent || 0);
     } else if (info.empty) {
       const empty = document.createElement("p");
       empty.className = "detail-empty";
       empty.textContent = info.emptyLabel || "尚未開始";
-      detailBody.append(empty);
+      hero.append(empty);
     }
+    detailBody.append(hero);
 
     if (detail.hint) {
       const hint = document.createElement("p");
@@ -968,6 +1035,9 @@
       const heading = document.createElement("h3");
       heading.textContent = "模組進度";
       block.append(heading);
+      const modules = document.createElement("div");
+      modules.className = "detail-modules";
+      block.append(modules);
       detail.modules.forEach((mod) => {
         const row = document.createElement("div");
         row.className = "detail-module";
@@ -980,7 +1050,7 @@
         extra.className = "detail-module-meta";
         extra.textContent = mod.practice + " · " + mod.quiz;
         row.append(extra);
-        block.append(row);
+        modules.append(row);
       });
       detailBody.append(block);
     }
@@ -1019,13 +1089,12 @@
     detailBody.append(foot);
   }
 
-  function openDetail(app, trigger) {
-    detailApp = app;
-    detailFocus = trigger || document.activeElement;
-    detailRoot.hidden = false;
-    document.body.classList.add("has-detail");
-    renderDetail();
-    detailModal.focus();
+  function openDetail(app) {
+    const key = window.PortalProgress ? window.PortalProgress.identifyApp(app) : "";
+    if (!key) return;
+    listScroll = window.scrollY;
+    history.pushState({ portalDetail: key, listScroll }, "", location.pathname + location.search + hashWithDetail(key));
+    showDetailPage(app);
   }
 
   function scheduleRefresh() {
@@ -1076,14 +1145,20 @@
     if (!gateError.hidden) clearError();
   });
   lockBtn.addEventListener("click", lockNow);
-  detailClose.addEventListener("click", closeDetail);
-  detailRoot.addEventListener("click", (event) => {
-    if (event.target.closest("[data-detail-close]")) closeDetail();
+  detailBack.addEventListener("click", returnToList);
+  window.addEventListener("popstate", (event) => {
+    if (ignorePop) return;
+    if (event.state && typeof event.state.listScroll === "number") listScroll = event.state.listScroll;
+    syncDetailFromLocation(true);
+  });
+  window.addEventListener("hashchange", () => {
+    if (ignorePop) return;
+    syncDetailFromLocation(true);
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && detailApp) {
       event.preventDefault();
-      closeDetail();
+      returnToList();
     }
   });
   syncIn.addEventListener("click", () => {
