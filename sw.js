@@ -1,10 +1,12 @@
 /* 入口的殼層快取。改預載清單或加密資料格式時把 CACHE 版本號加一。 */
-const CACHE = "portal-v3";
+const CACHE = "portal-v5";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./progress.js",
+  "./cloud.js",
   "./apps.enc.json",
   "./manifest.webmanifest",
   "./favicon.svg",
@@ -12,6 +14,18 @@ const ASSETS = [
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
 ];
+
+function isAuthCdn(url) {
+  const host = url.hostname;
+  return (
+    host === "www.gstatic.com" ||
+    host === "apis.google.com" ||
+    host === "accounts.google.com" ||
+    host.endsWith(".googleapis.com") ||
+    host.endsWith(".firebaseapp.com") ||
+    host.endsWith(".firebaseio.com")
+  );
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -38,7 +52,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (isAuthCdn(url) || url.origin !== self.location.origin) return;
 
   event.respondWith(
     (async () => {
