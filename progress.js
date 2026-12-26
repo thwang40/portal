@@ -228,6 +228,33 @@
     return Math.max(0, Math.min(100, Math.round((done / total) * 100)));
   }
 
+  function rankFor(percent) {
+    const n = Math.max(0, Math.min(100, Number(percent) || 0));
+    if (n >= 100) return { id: "max", label: "★ 滿級", level: 6 };
+    if (n >= 75) return { id: "master", label: "大師", level: 5 };
+    if (n >= 50) return { id: "skilled", label: "熟練", level: 4 };
+    if (n >= 25) return { id: "adventurer", label: "冒險者", level: 3 };
+    if (n >= 10) return { id: "apprentice", label: "見習", level: 2 };
+    return { id: "novice", label: "新手", level: 1 };
+  }
+
+  function playerFromXp(xp) {
+    const total = Math.max(0, Number(xp) || 0);
+    const step = 25;
+    const level = Math.max(1, Math.floor(total / step) + 1);
+    const into = total % step;
+    const titles = ["見習旅人", "知識冒險者", "關卡獵人", "博學勇者", "傳說學者"];
+    const title = titles[Math.min(titles.length - 1, Math.floor((level - 1) / 3))];
+    return {
+      level,
+      title,
+      xp: total,
+      into,
+      next: step,
+      percent: Math.round((into / step) * 100),
+    };
+  }
+
   function ratioText(done, total) {
     return done + " / " + total;
   }
@@ -249,6 +276,7 @@
         recentAt: 0,
         needsSignIn: false,
         source: "local",
+        rank: rankFor(0),
       },
       extra || {}
     );
@@ -380,6 +408,7 @@
       recentAt,
       needsSignIn: false,
       source: cloudDoc ? "merged" : "local",
+      rank: rankFor(pct(completed, DENOM.nh)),
     };
   }
 
@@ -485,6 +514,7 @@
       recentAt: latest ? latest.ts : 0,
       needsSignIn: false,
       source: "cloud",
+      rank: rankFor(pct(wordCount, DENOM.idVocab)),
     };
   }
 
@@ -545,6 +575,7 @@
       recentAt,
       needsSignIn: false,
       source: cloudDoc ? "merged" : "local",
+      rank: rankFor(pct(done, DENOM.lang)),
     };
   }
 
@@ -609,6 +640,7 @@
       recentAt: recent ? recent.at : 0,
       needsSignIn: false,
       source: "local",
+      rank: rankFor(pct(completed, DENOM.ceo)),
     };
   }
 
@@ -639,6 +671,7 @@
       recentAt,
       needsSignIn: false,
       source: "local",
+      rank: rankFor(pct(done, DENOM.globe)),
     };
   }
 
@@ -699,6 +732,7 @@
       recentAt: latest ? latest.ts : 0,
       needsSignIn: false,
       source: cloudDoc ? "merged" : "local",
+      rank: rankFor(pct(organs.size, DENOM.haOrg)),
     };
   }
 
@@ -749,6 +783,7 @@
       recentAt: Math.max(latestDone ? latestDone.ts : 0, latestAny ? latestAny.ts : 0),
       needsSignIn: false,
       source: cloudDoc ? "merged" : "local",
+      rank: rankFor(pct(done.size, DENOM.ms)),
     };
   }
 
@@ -834,7 +869,8 @@
       const kind = classifyNh(id);
       if (kind === "vocab") continue;
       const lesson = nhLessonKey(id);
-      if (!lessons[lesson]) lessons[lesson] = { dialogue: 0, grammar: 0 };
+      const lessonNum = Number(lesson);
+      if (!Number.isFinite(lessonNum) || lessonNum < 0 || lessonNum > 18) continue;
       if (kind === "grammar") {
         grammar += 1;
         lessons[lesson].grammar += 1;
@@ -844,32 +880,43 @@
       }
     }
     const days = Object.keys(mot.days || {}).sort();
-    const lessonRows = Object.keys(lessons)
+    const stages = Object.keys(lessons)
       .sort((a, b) => Number(a) - Number(b))
-      .filter((key) => lessons[key].dialogue + lessons[key].grammar > 0)
-      .map((key) => ({
-        text: nhLessonLabel(key),
-        meta: "對話 " + lessons[key].dialogue + " · 文型 " + lessons[key].grammar,
-      }));
+      .map((key) => {
+        const row = lessons[key];
+        const count = row.dialogue + row.grammar;
+        const cleared = row.dialogue > 0 && row.grammar > 0;
+        const percent = count ? Math.min(100, Math.round((count / 6) * 100)) : 0;
+        return {
+          key,
+          label: key === "0" ? "入門" : "第" + Number(key) + "課",
+          short: key === "0" ? "入門" : "L" + key,
+          dialogue: row.dialogue,
+          grammar: row.grammar,
+          percent: cleared ? 100 : percent,
+          state: count === 0 ? "locked" : cleared ? "cleared" : "active",
+        };
+      });
     return {
+      hud: [
+        { icon: "🎯", label: "老師進度", value: formatTeacherPos(mot.pos && mot.pos.g) || "尚未設定" },
+        { icon: "🔥", label: "累計", value: days.length + " 天" },
+        { icon: "🏆", label: "測驗最佳", value: quizScores.length ? Math.max.apply(null, quizScores) + "%" : "尚無" },
+        { icon: "⚡", label: "待複習", value: Object.keys(review).filter((key) => liveFlag(review[key])).length + " 句" },
+      ],
       stats: [
-        { label: "老師進度", value: formatTeacherPos(mot.pos && mot.pos.g) || "尚未設定" },
         { label: "對話完成", value: dialogues + " / " + DENOM.nhDlg },
         { label: "文型完成", value: grammar + " / " + DENOM.nhGram },
-        { label: "測驗最佳", value: quizScores.length ? Math.max.apply(null, quizScores) + "%" : "尚無" },
         {
           label: "測驗平均",
           value: quizScores.length
             ? Math.round(quizScores.reduce((sum, n) => sum + n, 0) / quizScores.length) + "%"
             : "尚無",
         },
-        { label: "學習天數", value: days.length + " 天" },
         { label: "最近學習", value: days.length ? days[days.length - 1] : "尚無" },
-        { label: "待複習", value: Object.keys(review).filter((key) => liveFlag(review[key])).length + " 句" },
-        { label: "未熟悉", value: Object.keys(unf).filter((key) => liveFlag(unf[key])).length + " 句" },
       ],
+      stages,
       lists: [
-        { title: "各課完成項數", items: lessonRows, empty: "尚無分課進度" },
         {
           title: "最近時間註記",
           items: recentList(marks, (key, value) => (value && value.l ? key + " · " + value.l : key), 8).map((row) => ({
@@ -914,7 +961,7 @@
         needsSignIn: true,
         stats: [],
         lists: [],
-        signInLabel: "Google 登入同步進度",
+        signInLabel: "☁️ 登入 Google 同步雲端存檔",
       };
     }
     const doc = cloud && cloud.id ? cloud.id : {};
@@ -933,12 +980,41 @@
       text: isObj(item) ? item.id || item.n || item.scope || "待加強句子" : String(item),
       meta: tsOf(item) ? formatTime(item) : "",
     }));
+    const preply = [];
+    for (let i = 1; i <= 16; i++) {
+      const key = "pl:lesson" + String(i).padStart(3, "0");
+      const pack = isObj(doc.marks) ? doc.marks[key] : null;
+      const items = pack && isObj(pack.items) ? pack.items : isObj(pack) ? pack : {};
+      let latest = 0;
+      let sentence = "";
+      for (const item of Object.values(items || {})) {
+        if (!item || (isObj(item) && (item.deleted || item.on === 0 || item.on === false))) continue;
+        const n = isObj(item) ? item.n || item.id : item;
+        if (!sentence) sentence = n;
+        latest = Math.max(latest, tsOf(item), tsOf(pack));
+      }
+      preply.push({
+        key,
+        label: "L" + String(i).padStart(3, "0"),
+        short: "L" + String(i).padStart(3, "0"),
+        dialogue: sentence ? 1 : 0,
+        grammar: 0,
+        percent: sentence ? 100 : 0,
+        state: sentence ? "cleared" : "locked",
+        meta: sentence ? "第 " + sentence + " 句" : "尚未留下註記",
+      });
+    }
     return {
+      hud: [
+        { icon: "📘", label: "單字", value: words.length + " / " + DENOM.idVocab },
+        { icon: "⚡", label: "待加強", value: String(hard.length) },
+        { icon: "📍", label: "學到這裡", value: scopes.length ? scopes[0].text : "尚無註記" },
+      ],
       stats: [
         { label: "已收錄單字", value: words.length + " / " + DENOM.idVocab },
         { label: "待加強句子", value: String(hard.length) },
-        { label: "學到這裡", value: scopes.length ? scopes[0].text : "尚無註記" },
       ],
+      stages: preply,
       lists: [
         { title: "各範圍最新進度", items: scopes, empty: "尚無課程註記" },
         { title: "最近單字", items: recentWords, empty: "尚無已收錄單字" },
@@ -958,6 +1034,11 @@
     const counts = langCounts(learned);
     const langName = { ja: "日文", id: "印尼文", en: "英文" };
     return {
+      hud: [
+        { icon: "🏆", label: "測驗最佳", value: num(prefs.best) ? String(num(prefs.best)) : "尚無" },
+        { icon: "🔁", label: "複習", value: String(Object.keys(review).length) },
+        { icon: "📍", label: "註記", value: String(Object.keys(marks).length) },
+      ],
       meters: LANGS.map((lang) => ({
         label: langName[lang.id],
         done: counts[lang.id],
@@ -1006,6 +1087,10 @@
     const data = readJson("snceo-progress-v1") || { modules: {}, wrongs: [] };
     const wrongs = Array.isArray(data.wrongs) ? data.wrongs.filter((row) => row && !row.reviewed) : [];
     return {
+      hud: [
+        { icon: "⚡", label: "未複習錯題", value: String(wrongs.length) },
+        { icon: "🏆", label: "已通關", value: String(CEO_MODULES.filter((mod) => ceoModulePct(mod.id, (data.modules && data.modules[mod.id]) || {}) >= 100).length) + " / 6" },
+      ],
       stats: [{ label: "未複習錯題", value: String(wrongs.length) }],
       modules: CEO_MODULES.map((mod) => {
         const row = (data.modules && data.modules[mod.id]) || {};
@@ -1027,16 +1112,19 @@
     const missed = Array.isArray(quiz.missed) ? quiz.missed : [];
     const correct = Array.isArray(quiz.correctIds) ? quiz.correctIds : [];
     return {
+      hud: [
+        { icon: "🌍", label: "征服", value: learned.length + " / " + DENOM.globe + " 國" },
+        { icon: "🏆", label: "最高分", value: String(num(quiz.score)) },
+        { icon: "🔥", label: "連勝", value: String(num(quiz.streak)) },
+        { icon: "⭐", label: "最佳連勝", value: String(num(quiz.best)) },
+      ],
       stats: [
-        { label: "測驗最高分", value: String(num(quiz.score)) },
-        { label: "最佳連勝", value: String(num(quiz.best)) },
-        { label: "目前連勝", value: String(num(quiz.streak)) },
         { label: "答對國家", value: String(correct.length) },
         { label: "錯題", value: String(missed.length) },
         { label: "最後更新", value: progress.updated ? formatTime(progress.updated) || String(progress.updated) : "尚無" },
       ],
       tags: {
-        title: "已學國家",
+        title: "已征服國家",
         items: learned,
         preview: 24,
         empty: "尚無已學國家",
@@ -1060,9 +1148,17 @@
     }
     return {
       hint: "目前以時間註記統計，不是正式完成度。",
+      hud: [
+        { icon: "🧬", label: "系統", value: systems.size + " / " + DENOM.haSys },
+        { icon: "🫀", label: "器官", value: organs.size + " / " + DENOM.haOrg },
+        { icon: "📘", label: "單字", value: String(vocab) },
+        { icon: "⚡", label: "模擬", value: String(sim) },
+      ],
+      meters: [
+        { label: "系統發現", done: systems.size, total: DENOM.haSys, percent: pct(systems.size, DENOM.haSys) },
+        { label: "器官發現", done: organs.size, total: DENOM.haOrg, percent: pct(organs.size, DENOM.haOrg) },
+      ],
       stats: [
-        { label: "系統註記", value: systems.size + " / " + DENOM.haSys },
-        { label: "器官註記", value: organs.size + " / " + DENOM.haOrg },
         { label: "單字註記", value: String(vocab) },
         { label: "健康模擬", value: String(sim) },
       ],
@@ -1096,6 +1192,10 @@
     }
     const marks = Object.fromEntries(Object.entries(items).filter(([key]) => key.indexOf("done:") !== 0));
     return {
+      hud: [
+        { icon: "🛠️", label: "工作台", value: lastMech || "尚無" },
+        { icon: "📘", label: "已看懂", value: String(Object.keys(doneItems).length) },
+      ],
       stats: [{ label: "最後瀏覽", value: lastMech || "尚無" }],
       lists: [
         {
@@ -1165,11 +1265,13 @@
         recent = { name: row.app.name, at: row.progress.recentAt };
       }
     }
+    const player = playerFromXp(completed);
     return {
       completed,
       recentName: recent ? recent.name : "",
       recentAt: recent ? recent.at : 0,
       tracked: rows.length,
+      player,
     };
   }
 
@@ -1184,5 +1286,7 @@
     summarize,
     setCloudSnapshot,
     formatTime,
+    rankFor,
+    playerFromXp,
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <meta name="description" content="綜漢的個人入口。">
-  <meta name="theme-color" content="#013438">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,7 +31,7 @@
           </svg>
         </span>
         <div>
-          <p class="eyebrow">個人入口</p>
+          <p class="eyebrow">冒險大廳</p>
           <h1>綜漢</h1>
         </div>
       </div>
@@ -48,7 +48,7 @@
 
     <section id="gate" class="gate" aria-label="入口鎖定">
       <div class="gate-card">
-        <h2 class="gate-title">請輸入密碼</h2>
+        <h2 class="gate-title">進入大廳</h2>
         <p id="gate-status" class="gate-status">正在確認連線…</p>
         <form id="unlock-form" class="unlock-form" hidden>
           <label class="field-label" for="password">密碼</label>
@@ -65,20 +65,31 @@
 
     <div id="detail-page" class="detail-page" hidden>
       <div class="detail-nav">
-        <button id="detail-back" class="detail-back" type="button">← 返回入口</button>
+        <button id="detail-back" class="detail-back" type="button">← 返回大廳</button>
       </div>
       <div id="detail-body" class="detail-body"></div>
     </div>
 
     <div id="suite" hidden>
-      <p class="lede">點卡片查看學習進度，右上角 ↗ 可直接打開 App。進度只讀取，不會改動各 App 的紀錄。</p>
-      <section id="overview" class="overview" aria-label="學習總覽">
-        <div class="overview-main">
-          <p class="overview-kicker">學習總覽</p>
-          <p id="overview-stats" class="overview-stats">正在讀取進度…</p>
-          <p id="overview-recent" class="overview-recent"></p>
+      <p class="lede">點任務卡查看關卡進度，右上角 ↗ 可直接進入世界。進度只讀取，不會改動各 App 的存檔。</p>
+      <section id="overview" class="hud" aria-label="玩家狀態">
+        <div class="hud-top">
+          <div>
+            <p class="hud-kicker">PLAYER STATUS</p>
+            <p id="overview-stats" class="hud-level">LV. 1 · 見習旅人</p>
+          </div>
+          <p id="overview-xp" class="hud-xp">0 XP</p>
         </div>
-        <p id="overview-sync" class="overview-sync">本機進度可立即顯示</p>
+        <div class="meter hud-meter">
+          <div id="overview-bar" class="meter-bar xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0">
+            <span></span>
+          </div>
+          <p id="overview-next" class="meter-ratio">0 / 25</p>
+        </div>
+        <div class="hud-badges">
+          <p id="overview-recent" class="hud-badge">最近挑戰：尚無紀錄</p>
+          <p id="overview-sync" class="hud-badge">☁️ 登入同步存檔</p>
+        </div>
       </section>
       <div class="tools">
         <form class="search" role="search" action="#">

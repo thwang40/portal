@@ -9,7 +9,7 @@
   ];
   const IPV4 =
     /^(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/;
-  const PALETTE = ["#013438", "#0e6b5c", "#14324f", "#3d4f8a", "#6b3a4a", "#8a5a12"];
+  const PALETTE = ["#0f766e", "#1d4ed8", "#b45309", "#be123c", "#6d28d9", "#0369a1"];
 
   const gate = document.querySelector("#gate");
   const gateStatus = document.querySelector("#gate-status");
@@ -34,6 +34,9 @@
   const overviewStats = document.querySelector("#overview-stats");
   const overviewRecent = document.querySelector("#overview-recent");
   const overviewSync = document.querySelector("#overview-sync");
+  const overviewXp = document.querySelector("#overview-xp");
+  const overviewBar = document.querySelector("#overview-bar");
+  const overviewNext = document.querySelector("#overview-next");
   const detailPage = document.querySelector("#detail-page");
   const detailBody = document.querySelector("#detail-body");
   const detailBack = document.querySelector("#detail-back");
@@ -301,6 +304,8 @@
     overviewStats.textContent = "";
     overviewRecent.textContent = "";
     overviewSync.textContent = "";
+    if (overviewXp) overviewXp.textContent = "";
+    if (overviewNext) overviewNext.textContent = "";
     hideDetailPage(false);
     clearDetailHash();
     syncBar.hidden = true;
@@ -417,7 +422,7 @@
         const prompt = document.createElement("button");
         prompt.type = "button";
         prompt.className = "sync-prompt";
-        prompt.textContent = "登入雲端同步以顯示進度";
+        prompt.textContent = "☁️ 登入同步存檔";
         prompt.addEventListener("click", (event) => {
           stopCardNav(event);
           if (window.PortalCloud) window.PortalCloud.signIn();
@@ -426,13 +431,16 @@
       } else if (info.empty) {
         const empty = document.createElement("p");
         empty.className = "progress-empty";
-        empty.textContent = info.emptyLabel || "尚未開始";
+        empty.textContent = info.emptyLabel === "尚未有紀錄" ? "尚未開始挑戰" : info.emptyLabel || "尚未開始挑戰";
         wrap.append(empty);
       } else {
         const meter = document.createElement("div");
         meter.className = "meter";
+        const ratio = document.createElement("p");
+        ratio.className = "meter-ratio";
+        ratio.textContent = info.ratio + "  ·  " + info.percent + "%";
         const bar = document.createElement("div");
-        bar.className = "meter-bar";
+        bar.className = "meter-bar xp-bar";
         bar.setAttribute("role", "progressbar");
         bar.setAttribute("aria-valuemin", "0");
         bar.setAttribute("aria-valuemax", String(info.total || 0));
@@ -440,10 +448,7 @@
         const fill = document.createElement("span");
         fill.style.width = info.percent + "%";
         bar.append(fill);
-        const ratio = document.createElement("p");
-        ratio.className = "meter-ratio";
-        ratio.textContent = info.ratio + "（" + info.percent + "%）";
-        meter.append(bar, ratio);
+        meter.append(ratio, bar);
         wrap.append(meter);
 
         if (info.chips && info.chips.length) {
@@ -451,16 +456,12 @@
           chipsRow.className = "lang-chips";
           chipsRow.textContent = info.chips.join(" · ");
           wrap.append(chipsRow);
-        } else if (info.detail) {
-          const detail = document.createElement("p");
-          detail.className = "progress-detail";
-          detail.textContent = info.detail;
-          wrap.append(detail);
         }
 
         const pos = document.createElement("p");
         pos.className = "progress-pos";
-        pos.textContent = "學到哪：" + (info.position || "已有學習紀錄");
+        const lead = String(info.position || "已有學習紀錄").split(" · ")[0];
+        pos.textContent = (info.kind === "ms" ? "📍 " : "⚔️ ") + lead;
         wrap.append(pos);
       }
 
@@ -469,11 +470,11 @@
       noteRow.className = "note-row";
       const noteTextEl = document.createElement("p");
       noteTextEl.className = "note-text";
-      noteTextEl.textContent = note ? "備註：" + note : "備註 / 學到哪";
+      noteTextEl.textContent = note ? "📝 " + note : "📝 冒險筆記";
       const edit = document.createElement("button");
       edit.type = "button";
       edit.className = "note-edit";
-      edit.textContent = note ? "修改" : "編輯";
+      edit.textContent = note ? "改" : "寫";
       edit.addEventListener("click", (event) => {
         stopCardNav(event);
         openNoteEditor(app, wrap);
@@ -566,6 +567,8 @@
       const card = document.createElement("article");
       card.className = "card";
       card.tabIndex = 0;
+      card.dataset.kind = window.PortalProgress ? window.PortalProgress.identifyApp(app) : "";
+      card.dataset.cat = String(app.category || "");
       card.setAttribute("aria-label", app.name + "，查看學習進度");
 
       const main = document.createElement("div");
@@ -573,16 +576,25 @@
 
       const body = document.createElement("span");
       body.className = "body";
+      const nameRow = document.createElement("span");
+      nameRow.className = "name-row";
       const name = document.createElement("span");
       name.className = "name";
       name.textContent = String(app.name);
+      const rank = document.createElement("span");
+      rank.className = "rank-pill";
+      const info = window.PortalProgress
+        ? window.PortalProgress.progressFor(app, { signedIn: cloudState().signedIn })
+        : null;
+      rank.textContent = info && info.rank ? info.rank.label : "新手";
+      nameRow.append(name, rank);
       const desc = document.createElement("span");
       desc.className = "desc";
       desc.textContent = String(app.description || "");
       const hint = document.createElement("span");
       hint.className = "sr-only";
       hint.textContent = "（查看學習進度）";
-      body.append(name, desc, hint);
+      body.append(nameRow, desc, hint);
       main.append(makeIcon(app), body);
       card.append(main, makeOpenLink(app), makeProgress(app));
 
@@ -602,14 +614,23 @@
     function renderOverview() {
       if (!window.PortalProgress) return;
       const stats = window.PortalProgress.summarize(apps, { signedIn: cloudState().signedIn });
-      overviewStats.textContent = "已完成 " + stats.completed + " 項學習進度";
+      const player = stats.player || { level: 1, title: "見習旅人", xp: stats.completed, into: 0, next: 25, percent: 0 };
+      overviewStats.textContent = "LV. " + player.level + " · " + player.title;
+      if (overviewXp) overviewXp.textContent = player.xp + " XP";
+      if (overviewBar) {
+        overviewBar.setAttribute("aria-valuemax", String(player.next));
+        overviewBar.setAttribute("aria-valuenow", String(player.into));
+        const fill = overviewBar.querySelector("span");
+        if (fill) fill.style.width = player.percent + "%";
+      }
+      if (overviewNext) overviewNext.textContent = player.into + " / " + player.next;
       overviewRecent.textContent = stats.recentName
-        ? "最近學習：" + stats.recentName + (stats.recentAt ? " · " + window.PortalProgress.formatTime(stats.recentAt) : "")
-        : "最近學習：尚無紀錄";
+        ? "最近挑戰：" + stats.recentName
+        : "最近挑戰：尚無紀錄";
       const cloud = cloudState();
-      if (cloud.loading) overviewSync.textContent = "正在讀取雲端進度…";
-      else if (cloud.signedIn) overviewSync.textContent = "雲端已連線" + (cloud.email ? " · " + cloud.email : "");
-      else overviewSync.textContent = "本機進度可立即顯示，登入後可同步雲端";
+      if (cloud.loading) overviewSync.textContent = "☁️ 同步存檔中…";
+      else if (cloud.signedIn) overviewSync.textContent = "☁️ 雲端存檔已同步";
+      else overviewSync.textContent = "☁️ 登入同步存檔";
     }
 
     function render() {
@@ -664,6 +685,7 @@
         if (!group.apps.length) continue;
         const section = document.createElement("section");
         section.className = "group";
+        section.dataset.cat = String(group.apps[0] && group.apps[0].category || "");
         const head = document.createElement("div");
         head.className = "group-head";
         const title = document.createElement("h2");
@@ -672,6 +694,7 @@
         count.className = "count";
         count.textContent = String(group.apps.length);
         head.append(title, count);
+        section.dataset.cat = String(group.apps[0] && group.apps[0].category || "");
         const grid = document.createElement("div");
         grid.className = "grid";
         for (const app of group.apps) grid.append(makeCard(app));
@@ -826,7 +849,7 @@
     link.href = String(app.url);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "開啟 App ↗";
+    link.textContent = "▶ 開始挑戰 ↗";
     return link;
   }
 
@@ -834,7 +857,7 @@
     const meter = document.createElement("div");
     meter.className = "meter detail-meter";
     const bar = document.createElement("div");
-    bar.className = "meter-bar";
+    bar.className = "meter-bar xp-bar";
     bar.setAttribute("role", "progressbar");
     bar.setAttribute("aria-valuemin", "0");
     bar.setAttribute("aria-valuemax", String(total || 0));
@@ -982,7 +1005,8 @@
     const sub = document.createElement("p");
     sub.className = "detail-sub";
     const category = portal && portal.categoryName ? portal.categoryName(app.category) : "";
-    sub.textContent = [category, detail.sourceLabel, detail.lastActivity ? "最近活動 " + detail.lastActivity : ""]
+    const rankLabel = info.rank ? info.rank.label : "";
+    sub.textContent = [category, rankLabel, detail.sourceLabel, detail.lastActivity ? "最近活動 " + detail.lastActivity : ""]
       .filter(Boolean)
       .join(" · ");
     meta.append(title, sub);
@@ -1010,20 +1034,64 @@
       const sign = document.createElement("button");
       sign.type = "button";
       sign.className = "detail-signin";
-      sign.textContent = detail.signInLabel || "Google 登入同步進度";
+      sign.textContent = detail.signInLabel || "☁️ 登入 Google 同步雲端存檔";
       sign.addEventListener("click", () => {
         if (window.PortalCloud) window.PortalCloud.signIn();
       });
       detailBody.append(sign);
     }
 
+    if (detail.hud && detail.hud.length) {
+      const strip = document.createElement("div");
+      strip.className = "hud-pills";
+      detail.hud.forEach((pill) => {
+        const item = document.createElement("div");
+        item.className = "hud-pill";
+        item.innerHTML = "";
+        const icon = document.createElement("span");
+        icon.textContent = pill.icon || "✦";
+        const text = document.createElement("span");
+        text.textContent = pill.label + " " + pill.value;
+        item.append(icon, text);
+        strip.append(item);
+      });
+      detailBody.append(strip);
+    }
+
     if (detail.meters) {
       const block = document.createElement("section");
       block.className = "detail-section";
       const heading = document.createElement("h3");
-      heading.textContent = "各語言進度";
+      heading.textContent = detail.progress.kind === "ha" ? "發現進度" : "語言精通";
       block.append(heading);
-      detail.meters.forEach((meter) => addMeter(block, meter.done, meter.total, meter.percent, meter.label));
+      const flags = { 日文: "🇯🇵", 印尼文: "🇮🇩", 英文: "🇬🇧" };
+      detail.meters.forEach((meter) => {
+        const rank = window.PortalProgress.rankFor(meter.percent);
+        addMeter(block, meter.done, meter.total, meter.percent, (flags[meter.label] || "") + " " + meter.label + " · " + rank.label);
+      });
+      detailBody.append(block);
+    }
+
+    if (detail.stages && detail.stages.length) {
+      const block = document.createElement("section");
+      block.className = "detail-section";
+      const heading = document.createElement("h3");
+      heading.textContent = detail.progress.kind === "id" ? "Preply 關卡" : "關卡地圖";
+      const grid = document.createElement("div");
+      grid.className = "stage-grid";
+      detail.stages.forEach((stage) => {
+        const tile = document.createElement("div");
+        tile.className = "stage-tile is-" + stage.state;
+        const label = document.createElement("strong");
+        label.textContent = stage.label + (stage.state === "cleared" ? " ★" : "");
+        const metaLine = document.createElement("span");
+        metaLine.textContent = stage.meta || ("對 " + stage.dialogue + " · 文 " + stage.grammar);
+        const mini = document.createElement("i");
+        mini.style.width = stage.percent + "%";
+        tile.append(label, metaLine, mini);
+        grid.append(tile);
+      });
+      block.append(heading, grid);
       detailBody.append(block);
     }
 
@@ -1033,7 +1101,7 @@
       const block = document.createElement("section");
       block.className = "detail-section";
       const heading = document.createElement("h3");
-      heading.textContent = "模組進度";
+      heading.textContent = "技能關卡";
       block.append(heading);
       const modules = document.createElement("div");
       modules.className = "detail-modules";
@@ -1043,7 +1111,7 @@
         row.className = "detail-module";
         const name = document.createElement("p");
         name.className = "detail-module-name";
-        name.textContent = mod.name + " · " + mod.percent + "%";
+        name.textContent = mod.name + (mod.percent >= 100 ? " · 已通關 ★" : " · " + mod.percent + "%");
         row.append(name);
         addMeter(row, mod.percent, 100, mod.percent);
         const extra = document.createElement("p");
@@ -1061,7 +1129,7 @@
     const noteSection = document.createElement("section");
     noteSection.className = "detail-section";
     const noteTitle = document.createElement("h3");
-    noteTitle.textContent = "備註 / 學到哪";
+    noteTitle.textContent = "📝 冒險筆記 / 學到哪";
     const form = document.createElement("form");
     form.className = "note-form";
     const inputEl = document.createElement("textarea");
@@ -1072,7 +1140,7 @@
     const save = document.createElement("button");
     save.type = "submit";
     save.className = "note-save";
-    save.textContent = "儲存備註";
+    save.textContent = "儲存筆記";
     form.append(inputEl, save);
     form.addEventListener("submit", (event) => {
       event.preventDefault();
