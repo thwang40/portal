@@ -407,7 +407,11 @@ h1 {
 .group[data-cat="health"],
 .card[data-cat="health"] { --accent: #fb7185; }
 .group[data-cat="mech"],
-.card[data-cat="mech"] { --accent: #c084fc; }
+.card[data-cat="mech"],
+.group[data-cat="mechanics"],
+.card[data-cat="mechanics"] { --accent: #c084fc; }
+.group[data-cat="econ"],
+.card[data-cat="econ"] { --accent: #fbbf24; }
 
 .count {
   color: var(--faint);
