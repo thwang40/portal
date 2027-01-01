@@ -44,6 +44,25 @@
 
     <p class="lede" data-i18n-html="lede">用台灣最常見的講法，一次搞懂匯率、走貶、走強。本頁所有數字都是<strong>舉例</strong>，方便理解，不是即時匯率，也不能拿來下單或換匯。</p>
 
+    <section class="lesson-video" aria-labelledby="lesson-title">
+      <h2 id="lesson-title" data-i18n="videoTitle">三分鐘講解</h2>
+      <div class="voice-switch" role="group" aria-label="語音">
+        <button type="button" data-voice="en" aria-pressed="true" data-i18n="voiceEn">English 語音</button>
+        <button type="button" data-voice="zh-TW" aria-pressed="false" data-i18n="voiceZh">中文語音</button>
+      </div>
+      <video id="lesson-video" controls playsinline preload="metadata" poster="poster.jpg">
+        <source src="lesson-en.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="zh-TW" label="繁體中文" src="lesson-en.zh-TW.vtt" default>
+        <track kind="subtitles" srclang="en" label="English" src="lesson-en.en.vtt">
+        <track kind="subtitles" srclang="id" label="Bahasa Indonesia" src="lesson-en.id.vtt">
+        <track kind="subtitles" srclang="ja" label="日本語" src="lesson-en.ja.vtt">
+      </video>
+      <p class="video-note" data-i18n="videoNote">影片可全螢幕播放。字幕會跟著上面的語言切換。</p>
+    </section>
+
+    <details class="text-version">
+      <summary data-i18n="textVersion">看文字版</summary>
+
     <nav class="toc" data-i18n-aria="tocAria" aria-label="本頁段落">
       <a href="#what" data-i18n="tocWhat">什麼是匯率</a>
       <a href="#weak" data-i18n="tocWeak">走貶</a>
@@ -283,6 +302,8 @@
         </article>
       </div>
     </section>
+
+    </details>
 
     <section class="card lab" id="lab">
       <h2 data-i18n="hLab">8. 動手算</h2>
