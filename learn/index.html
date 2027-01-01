@@ -29,41 +29,49 @@
           </svg>
         </span>
         <div>
-          <p class="eyebrow">學習入口</p>
-          <h1>知識學習</h1>
+          <p class="eyebrow" data-i18n="eyebrow">學習入口</p>
+          <h1 data-i18n-html="title">知識學習</h1>
         </div>
       </div>
-      <a class="home-link" href="../">回入口</a>
+      <div class="mast-tools">
+        <label class="lang">
+          <span data-i18n-html="language">語言</span>
+          <select id="lang" data-i18n-aria="language" aria-label="語言"></select>
+        </label>
+        <a class="home-link" href="../" data-i18n="home">回入口</a>
+      </div>
     </header>
 
-    <p class="lede">依分類閱讀入門文章。之後要加新分類或新文章，只要改資料清單即可。</p>
+    <p class="lede" data-i18n="lede">依分類閱讀入門文章。之後要加新分類或新文章，只要改資料清單即可。</p>
 
     <div class="tools">
       <form class="search" role="search" action="#">
-        <label class="sr-only" for="q">搜尋文章</label>
+        <label class="sr-only" for="q" data-i18n="searchLabel">搜尋文章</label>
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="11" cy="11" r="6.25" fill="none" stroke="currentColor" stroke-width="1.8"/>
           <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
-        <input id="q" type="search" placeholder="搜尋名稱、說明或分類" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-        <button id="clear" class="clear" type="button" hidden>清除</button>
+        <input id="q" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="搜尋名稱、說明或分類" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button id="clear" class="clear" type="button" hidden data-i18n="clear">清除</button>
       </form>
       <div id="chips" class="chips" role="toolbar" aria-label="依分類篩選"></div>
       <p id="summary" class="summary" aria-live="polite"></p>
     </div>
 
     <main id="catalog" aria-label="文章列表">
-      <p class="loading">正在打開知識學習…</p>
+      <p class="loading" data-i18n="loading">正在打開知識學習…</p>
     </main>
 
     <footer class="foot">
-      <p>綜漢 · 知識學習</p>
+      <p data-i18n="foot">綜漢 · 知識學習</p>
     </footer>
   </div>
 
   <noscript>
-    <p class="noscript">這個學習入口需要 JavaScript 才能列出文章。</p>
+    <p class="noscript" data-i18n="noscript">這個學習入口需要 JavaScript 才能列出文章。</p>
   </noscript>
+  <script src="copy.js"></script>
+  <script src="i18n.js"></script>
   <script src="catalog.js"></script>
   <script src="app.js"></script>
 </body>

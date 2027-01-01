@@ -28,6 +28,16 @@
     return String(value || "");
   }
 
+  function fill(template, vars) {
+    return String(template || "").replace(/\{(\w+)\}/g, (_, key) =>
+      vars && vars[key] != null ? String(vars[key]) : ""
+    );
+  }
+
+  function locale() {
+    return { "zh-TW": "zh-TW", en: "en-US", id: "id-ID", ja: "ja-JP" }[lang] || "zh-TW";
+  }
+
   function apply(dict) {
     document.documentElement.lang = meta(lang).htmlLang;
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -75,6 +85,8 @@
       return lang;
     },
     text,
+    fill,
+    locale,
     apply,
     mount,
   };

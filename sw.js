@@ -1,5 +1,5 @@
 /* 入口的殼層快取。改預載清單或加密資料格式時把 CACHE 版本號加一。 */
-const CACHE = "portal-v8";
+const CACHE = "portal-v9";
 const ASSETS = [
   "./",
   "./index.html",
@@ -17,17 +17,21 @@ const ASSETS = [
   "./fx/index.html",
   "./fx/styles.css",
   "./fx/app.js",
+  "./fx/copy.js",
   "./fx/favicon.svg",
   "./rates/",
   "./rates/index.html",
   "./rates/styles.css",
   "./rates/app.js",
+  "./rates/copy.js",
   "./rates/favicon.svg",
   "./learn/",
   "./learn/index.html",
   "./learn/styles.css",
   "./learn/app.js",
   "./learn/catalog.js",
+  "./learn/copy.js",
+  "./learn/i18n.js",
   "./learn/favicon.svg",
 ];
 

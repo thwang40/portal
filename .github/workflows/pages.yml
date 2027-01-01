@@ -40,9 +40,9 @@ jobs:
           mkdir -p _site/icons _site/fx _site/rates _site/learn
           cp index.html styles.css app.js progress.js cloud.js apps.enc.json manifest.webmanifest sw.js favicon.svg .nojekyll _site/
           cp icons/* _site/icons/
-          cp fx/index.html fx/styles.css fx/app.js fx/favicon.svg _site/fx/
-          cp rates/index.html rates/styles.css rates/app.js rates/favicon.svg _site/rates/
-          cp learn/index.html learn/styles.css learn/app.js learn/catalog.js learn/favicon.svg _site/learn/
+          cp fx/index.html fx/styles.css fx/app.js fx/copy.js fx/favicon.svg _site/fx/
+          cp rates/index.html rates/styles.css rates/app.js rates/copy.js rates/favicon.svg _site/rates/
+          cp learn/index.html learn/styles.css learn/app.js learn/catalog.js learn/copy.js learn/i18n.js learn/favicon.svg _site/learn/
           # Keep blocking leaked app URL paths. Firebase project IDs such as
           # nh-study-sync are allowed; the 撿角日語 app path is not.
           if grep -R -E -e 'pages\.dev' -e '(^|[^[:alnum:]_-])nh-study([^[:alnum:]_-]|$)' -e 'sn-ceo' -e 'world-globe' _site; then

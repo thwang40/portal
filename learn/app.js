@@ -1,5 +1,7 @@
 (function () {
   const data = window.LEARN_DATA || { categories: [], articles: [] };
+  const copy = window.LEARN_COPY || {};
+  const i18n = window.LearnI18n;
   const catalog = document.querySelector("#catalog");
   const chips = document.querySelector("#chips");
   const searchForm = document.querySelector(".search");
@@ -9,22 +11,41 @@
   const PALETTE = ["#0f766e", "#1d4ed8", "#b45309", "#be123c", "#6d28d9", "#0369a1"];
   const view = { query: "", category: "all" };
 
+  function t(key, vars) {
+    const value = i18n ? i18n.text(copy[key]) : String(copy[key] || key);
+    return i18n && vars ? i18n.fill(value, vars) : value;
+  }
+
+  function localized(item, key, fallback) {
+    if (item && item[key] && copy[item[key]]) return t(item[key]);
+    return String((item && item[fallback]) || "");
+  }
+
   const categories = (Array.isArray(data.categories) ? data.categories : [])
-    .filter((item) => item && item.id && item.name)
+    .filter((item) => item && item.id && (item.name || item.nameKey))
     .map((item) => ({
       id: String(item.id),
-      name: String(item.name),
+      name: String(item.name || ""),
+      nameKey: item.nameKey ? String(item.nameKey) : "",
       order: Number(item.order) || 0,
     }))
     .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, "zh-Hant"));
 
   const categoryById = new Map(categories.map((item) => [item.id, item]));
   const articles = (Array.isArray(data.articles) ? data.articles : []).filter(
-    (item) => item && String(item.name || "").trim() && String(item.url || "").trim()
+    (item) => item && String(item.name || item.nameKey || "").trim() && String(item.url || "").trim()
   );
 
   function norm(value) {
     return String(value || "").trim().toLowerCase();
+  }
+
+  function articleName(article) {
+    return localized(article, "nameKey", "name");
+  }
+
+  function articleDesc(article) {
+    return localized(article, "descKey", "description");
   }
 
   function initial(name) {
@@ -40,15 +61,15 @@
 
   function categoryName(id) {
     const found = categoryById.get(String(id || ""));
-    return found ? found.name : "其他";
+    return found ? localized(found, "nameKey", "name") : t("other");
   }
 
   function matches(article) {
     if (view.category !== "all" && String(article.category) !== view.category) return false;
     const query = norm(view.query);
     if (!query) return true;
-    return [article.name, article.description, categoryName(article.category)].some((value) =>
-      norm(value).includes(query)
+    return [articleName(article), articleDesc(article), categoryName(article.category), article.name, article.description].some(
+      (value) => norm(value).includes(query)
     );
   }
 
@@ -57,8 +78,8 @@
     icon.className = "icon";
     const letter = document.createElement("span");
     letter.className = "letter";
-    letter.textContent = initial(article.name);
-    letter.style.background = colorFor(article.name);
+    letter.textContent = initial(articleName(article));
+    letter.style.background = colorFor(articleName(article));
     letter.hidden = true;
     icon.append(letter);
 
@@ -86,7 +107,7 @@
     card.className = "card learn-card";
     card.href = String(article.url);
     card.dataset.cat = String(article.category || "");
-    card.setAttribute("aria-label", "開啟 " + article.name);
+    card.setAttribute("aria-label", t("openArticle", { name: articleName(article) }));
 
     const main = document.createElement("div");
     main.className = "card-link";
@@ -94,10 +115,10 @@
     body.className = "body";
     const name = document.createElement("span");
     name.className = "name";
-    name.textContent = String(article.name);
+    name.innerHTML = articleName(article);
     const desc = document.createElement("span");
     desc.className = "desc";
-    desc.textContent = String(article.description || "");
+    desc.textContent = articleDesc(article);
     body.append(name, desc);
     main.append(makeIcon(article), body);
     card.append(main);
@@ -106,7 +127,7 @@
 
   function render() {
     const visible = articles.filter(matches);
-    summary.textContent = visible.length + " 篇文章";
+    summary.textContent = t("articlesCount", { n: visible.length });
     catalog.replaceChildren();
 
     if (!visible.length) {
@@ -114,13 +135,13 @@
       empty.className = "empty";
       const text = document.createElement("p");
       const query = view.query.trim();
-      text.textContent = query ? "沒有符合「" + query + "」的文章" : "這個分類還沒有文章";
+      text.textContent = query ? t("emptyQuery", { q: query }) : t("emptyCat");
       empty.append(text);
       if (query || view.category !== "all") {
         const reset = document.createElement("button");
         reset.type = "button";
         reset.className = "reset";
-        reset.textContent = "清除篩選";
+        reset.textContent = t("reset");
         reset.addEventListener("click", () => {
           view.query = "";
           view.category = "all";
@@ -141,7 +162,7 @@
     for (const category of categories) {
       const bucket = [];
       seen.set(category.id, bucket);
-      groups.push({ name: category.name, apps: bucket });
+      groups.push({ name: categoryName(category.id), apps: bucket });
     }
     const other = [];
     for (const article of visible) {
@@ -149,17 +170,17 @@
       if (bucket) bucket.push(article);
       else other.push(article);
     }
-    if (other.length) groups.push({ name: "其他", apps: other });
+    if (other.length) groups.push({ name: t("other"), apps: other });
 
     for (const group of groups) {
       if (!group.apps.length) continue;
       const section = document.createElement("section");
       section.className = "group";
-      section.dataset.cat = String(group.apps[0] && group.apps[0].category || "");
+      section.dataset.cat = String((group.apps[0] && group.apps[0].category) || "");
       const head = document.createElement("div");
       head.className = "group-head";
       const title = document.createElement("h2");
-      title.textContent = group.name;
+      title.innerHTML = group.name;
       const count = document.createElement("span");
       count.className = "count";
       count.textContent = String(group.apps.length);
@@ -183,7 +204,7 @@
     button.type = "button";
     button.className = "chip";
     button.dataset.category = id;
-    button.textContent = label;
+    button.innerHTML = label;
     button.setAttribute("aria-pressed", id === view.category ? "true" : "false");
     button.addEventListener("click", () => {
       view.category = id;
@@ -191,6 +212,12 @@
       render();
     });
     return button;
+  }
+
+  function renderChips() {
+    chips.replaceChildren();
+    chips.append(chipButton("all", t("chipAll")));
+    for (const category of categories) chips.append(chipButton(category.id, categoryName(category.id)));
   }
 
   const params = new URLSearchParams(location.search);
@@ -205,10 +232,12 @@
     clearBtn.hidden = false;
   }
 
-  chips.replaceChildren();
-  chips.append(chipButton("all", "全部"));
-  for (const category of categories) chips.append(chipButton(category.id, category.name));
-  render();
+  function refresh() {
+    renderChips();
+    render();
+  }
+
+  refresh();
 
   searchForm.addEventListener("submit", (event) => event.preventDefault());
   input.addEventListener("input", () => {
@@ -231,4 +260,6 @@
     render();
     input.focus();
   });
+
+  if (i18n) i18n.mount(document.querySelector("#lang"), copy, refresh);
 })();

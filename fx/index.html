@@ -29,274 +29,280 @@
           </svg>
         </span>
         <div>
-          <p class="eyebrow">知識學習</p>
-          <h1>匯率入門</h1>
+          <p class="eyebrow" data-i18n="eyebrow">知識學習</p>
+          <h1 data-i18n="title">匯率入門</h1>
         </div>
       </div>
-      <a class="home-link" href="../learn/">回知識學習</a>
+      <div class="mast-tools">
+        <label class="lang">
+          <span data-i18n="language">語言</span>
+          <select id="lang" data-i18n-aria="language" aria-label="語言"></select>
+        </label>
+        <a class="home-link" href="../learn/" data-i18n="backLearn">回知識學習</a>
+      </div>
     </header>
 
-    <p class="lede">用台灣最常見的講法，一次搞懂匯率、走貶、走強。本頁所有數字都是<strong>舉例</strong>，方便理解，不是即時匯率，也不能拿來下單或換匯。</p>
+    <p class="lede" data-i18n-html="lede">用台灣最常見的講法，一次搞懂匯率、走貶、走強。本頁所有數字都是<strong>舉例</strong>，方便理解，不是即時匯率，也不能拿來下單或換匯。</p>
 
-    <nav class="toc" aria-label="本頁段落">
-      <a href="#what">什麼是匯率</a>
-      <a href="#weak">走貶</a>
-      <a href="#strong">走強</a>
-      <a href="#people">對誰有影響</a>
-      <a href="#trade">進出口</a>
-      <a href="#foreign">外資</a>
-      <a href="#factors">常見因素</a>
-      <a href="#lab">動手算</a>
-      <a href="#quiz">小測驗</a>
+    <nav class="toc" data-i18n-aria="tocAria" aria-label="本頁段落">
+      <a href="#what" data-i18n="tocWhat">什麼是匯率</a>
+      <a href="#weak" data-i18n="tocWeak">走貶</a>
+      <a href="#strong" data-i18n="tocStrong">走強</a>
+      <a href="#people" data-i18n="tocPeople">對誰有影響</a>
+      <a href="#trade" data-i18n="tocTrade">進出口</a>
+      <a href="#foreign" data-i18n="tocForeign">外資</a>
+      <a href="#factors" data-i18n="tocFactors">常見因素</a>
+      <a href="#lab" data-i18n="tocLab">動手算</a>
+      <a href="#quiz" data-i18n="tocQuiz">小測驗</a>
     </nav>
 
     <section class="card" id="what">
-      <h2>1. 什麼是匯率</h2>
-      <p>匯率就是<strong>兩種貨幣交換的比例</strong>。你拿一種錢，換成另一種錢，中間那個「換多少」就是匯率。</p>
-      <p>在台灣，新聞和銀行最常這樣報：</p>
+      <h2 data-i18n="hWhat">1. 什麼是匯率</h2>
+      <p data-i18n-html="whatP1">匯率就是<strong>兩種貨幣交換的比例</strong>。你拿一種錢，換成另一種錢，中間那個「換多少」就是匯率。</p>
+      <p data-i18n="whatP2">在台灣，新聞和銀行最常這樣報：</p>
       <div class="example">
-        <p class="kicker">舉例報價</p>
-        <p class="quote">1 美元 ＝ 31 元新台幣</p>
-        <p class="explain">意思是：拿出 31 元新台幣，可以換到 1 美元。</p>
+        <p class="kicker" data-i18n="whatKicker">舉例報價</p>
+        <p class="quote" data-i18n="whatQuote">1 美元 ＝ 31 元新台幣</p>
+        <p class="explain" data-i18n="whatExplain">意思是：拿出 31 元新台幣，可以換到 1 美元。</p>
       </div>
-      <p>也可以反過來說「1 元新台幣大約換多少美元」，但日常比較少這樣講。先記住這個方向就好：</p>
+      <p data-i18n="whatP3">也可以反過來說「1 元新台幣大約換多少美元」，但日常比較少這樣講。先記住這個方向就好：</p>
       <ul>
-        <li>前面固定是 <strong>1 美元</strong></li>
-        <li>後面那個數字，是要拿出多少 <strong>新台幣</strong></li>
+        <li data-i18n-html="whatLi1">前面固定是 <strong>1 美元</strong></li>
+        <li data-i18n-html="whatLi2">後面那個數字，是要拿出多少 <strong>新台幣</strong></li>
       </ul>
-      <p class="note">銀行通常還有「買入價」和「賣出價」，而且會收手續費。這裡先不管那些細節，只看大方向。</p>
+      <p class="note" data-i18n="whatNote">銀行通常還有「買入價」和「賣出價」，而且會收手續費。這裡先不管那些細節，只看大方向。</p>
     </section>
 
     <section class="card" id="weak">
-      <h2>2. 走貶、貶值是什麼意思</h2>
-      <p>「新台幣走貶」或「新台幣貶值」，意思是<strong>新台幣變薄、變便宜了</strong>。同樣換 1 美元，你要拿出更多新台幣。</p>
-      <div class="compare" aria-label="貶值舉例">
+      <h2 data-i18n="hWeak">2. 走貶、貶值是什麼意思</h2>
+      <p data-i18n-html="weakP1">「新台幣走貶」或「新台幣貶值」，意思是<strong>新台幣變薄、變便宜了</strong>。同樣換 1 美元，你要拿出更多新台幣。</p>
+      <div class="compare" data-i18n-aria="weakAria" aria-label="貶值舉例">
         <div class="compare-row">
           <div>
-            <p class="kicker">原本（舉例）</p>
-            <p class="from">30 元</p>
+            <p class="kicker" data-i18n="kickerBefore">原本（舉例）</p>
+            <p class="from" data-i18n="weakFrom">30 元</p>
           </div>
           <p class="arrow" aria-hidden="true">→</p>
           <div>
-            <p class="kicker">後來（舉例）</p>
-            <p class="to">32 元</p>
+            <p class="kicker" data-i18n="kickerAfter">後來（舉例）</p>
+            <p class="to" data-i18n="weakTo">32 元</p>
           </div>
-          <p class="tag down">數字變大：新台幣貶值</p>
+          <p class="tag down" data-i18n="weakTag">數字變大：新台幣貶值</p>
         </div>
       </div>
       <div class="callout">
-        <p><strong>最容易搞混的一點：</strong>美元兌新台幣的數字變大，看起來好像「比較多、比較好」，其實是新台幣變弱。因為 1 美元變貴了，新台幣相對變便宜。</p>
+        <p data-i18n-html="weakCallout"><strong>最容易搞混的一點：</strong>美元兌新台幣的數字變大，看起來好像「比較多、比較好」，其實是新台幣變弱。因為 1 美元變貴了，新台幣相對變便宜。</p>
       </div>
-      <p>可以這樣記：</p>
+      <p data-i18n="weakRemember">可以這樣記：</p>
       <ul>
-        <li>以前 30 元就能換 1 美元</li>
-        <li>現在要 32 元才換得到 1 美元</li>
-        <li>新台幣比較不值錢，這就叫走貶、貶值</li>
+        <li data-i18n="weakLi1">以前 30 元就能換 1 美元</li>
+        <li data-i18n="weakLi2">現在要 32 元才換得到 1 美元</li>
+        <li data-i18n="weakLi3">新台幣比較不值錢，這就叫走貶、貶值</li>
       </ul>
     </section>
 
     <section class="card" id="strong">
-      <h2>3. 走強、升值是什麼意思</h2>
-      <p>反過來，「新台幣走強」或「新台幣升值」，意思是<strong>新台幣變厚、變貴了</strong>。同樣換 1 美元，你只要拿出比較少的新台幣。</p>
-      <div class="compare" aria-label="升值舉例">
+      <h2 data-i18n="hStrong">3. 走強、升值是什麼意思</h2>
+      <p data-i18n-html="strongP1">反過來，「新台幣走強」或「新台幣升值」，意思是<strong>新台幣變厚、變貴了</strong>。同樣換 1 美元，你只要拿出比較少的新台幣。</p>
+      <div class="compare" data-i18n-aria="strongAria" aria-label="升值舉例">
         <div class="compare-row">
           <div>
-            <p class="kicker">原本（舉例）</p>
-            <p class="from">32 元</p>
+            <p class="kicker" data-i18n="kickerBefore">原本（舉例）</p>
+            <p class="from" data-i18n="strongFrom">32 元</p>
           </div>
           <p class="arrow" aria-hidden="true">→</p>
           <div>
-            <p class="kicker">後來（舉例）</p>
-            <p class="to">30 元</p>
+            <p class="kicker" data-i18n="kickerAfter">後來（舉例）</p>
+            <p class="to" data-i18n="strongTo">30 元</p>
           </div>
-          <p class="tag up">數字變小：新台幣升值</p>
+          <p class="tag up" data-i18n="strongTag">數字變小：新台幣升值</p>
         </div>
       </div>
-      <p>所以看到匯率從 32 變成 30，不要以為「變少就是變差」。對新台幣來說，這是走強。</p>
+      <p data-i18n="strongP2">所以看到匯率從 32 變成 30，不要以為「變少就是變差」。對新台幣來說，這是走強。</p>
       <div class="callout">
-        <p>口訣：看「1 美元等於多少新台幣」。<strong>數字變大，新台幣貶值；數字變小，新台幣升值。</strong></p>
+        <p data-i18n-html="strongCallout">口訣：看「1 美元等於多少新台幣」。<strong>數字變大，新台幣貶值；數字變小，新台幣升值。</strong></p>
       </div>
     </section>
 
     <section class="card" id="people">
-      <h2>4. 升值、貶值對不同人的影響</h2>
-      <p>同一波匯率變動，有人比較輕鬆，有人成本變高。下面都用「美元兌新台幣」來想，而且只講方向，實際還會碰到手續費與買賣價差。</p>
+      <h2 data-i18n="hPeople">4. 升值、貶值對不同人的影響</h2>
+      <p data-i18n="peopleP">同一波匯率變動，有人比較輕鬆，有人成本變高。下面都用「美元兌新台幣」來想，而且只講方向，實際還會碰到手續費與買賣價差。</p>
       <div class="people">
         <article class="person">
-          <h3>出國旅遊的人</h3>
-          <p>出國前要把新台幣換成美元、日圓或其他外幣。新台幣<strong>貶值</strong>時，換同樣的外幣要花更多台幣，旅程變貴。新台幣<strong>升值</strong>時，換外幣比較便宜，出國相對划算。</p>
+          <h3 data-i18n="travelH">出國旅遊的人</h3>
+          <p data-i18n-html="travelP">出國前要把新台幣換成美元、日圓或其他外幣。新台幣<strong>貶值</strong>時，換同樣的外幣要花更多台幣，旅程變貴。新台幣<strong>升值</strong>時，換外幣比較便宜，出國相對划算。</p>
         </article>
         <article class="person">
-          <h3>進口商</h3>
-          <p>進口商常要用美元向國外付錢買貨。新台幣<strong>貶值</strong>時，同樣的美元貨款要拿出更多新台幣，進貨成本上升。新台幣<strong>升值</strong>時，付美元比較省台幣。細節見下一節。</p>
+          <h3 data-i18n="importH">進口商</h3>
+          <p data-i18n-html="importP">進口商常要用美元向國外付錢買貨。新台幣<strong>貶值</strong>時，同樣的美元貨款要拿出更多新台幣，進貨成本上升。新台幣<strong>升值</strong>時，付美元比較省台幣。細節見下一節。</p>
         </article>
         <article class="person">
-          <h3>出口商</h3>
-          <p>例如刀具外銷、收到美元貨款的工廠。貨款進來後，常常要換成新台幣付薪水、材料與房租。新台幣<strong>貶值</strong>時，同樣 1 美元可以換到比較多新台幣。新台幣<strong>升值</strong>時，換回來的台幣變少。細節見下一節。</p>
+          <h3 data-i18n="exportH">出口商</h3>
+          <p data-i18n-html="exportP">例如刀具外銷、收到美元貨款的工廠。貨款進來後，常常要換成新台幣付薪水、材料與房租。新台幣<strong>貶值</strong>時，同樣 1 美元可以換到比較多新台幣。新台幣<strong>升值</strong>時，換回來的台幣變少。細節見下一節。</p>
         </article>
         <article class="person">
-          <h3>存外幣的人</h3>
-          <p>如果你手上有美元存款或美元資產，新台幣<strong>貶值</strong>時，把美元換回新台幣會變多。新台幣<strong>升值</strong>時，換回來的台幣會變少。若本來就打算繼續持有美元、暫時不換回台幣，帳面數字不一定馬上影響生活開銷。</p>
+          <h3 data-i18n="saverH">存外幣的人</h3>
+          <p data-i18n-html="saverP">如果你手上有美元存款或美元資產，新台幣<strong>貶值</strong>時，把美元換回新台幣會變多。新台幣<strong>升值</strong>時，換回來的台幣會變少。若本來就打算繼續持有美元、暫時不換回台幣，帳面數字不一定馬上影響生活開銷。</p>
         </article>
       </div>
     </section>
 
     <section class="card" id="trade">
-      <h2>5. 匯率對進出口的影響</h2>
-      <p>做進出口的公司，最直接碰到的就是「美元貨款換成多少新台幣」。下面用一筆<strong>舉例</strong>的 10 萬美元來看。</p>
+      <h2 data-i18n="hTrade">5. 匯率對進出口的影響</h2>
+      <p data-i18n-html="tradeP">做進出口的公司，最直接碰到的就是「美元貨款換成多少新台幣」。下面用一筆<strong>舉例</strong>的 10 萬美元來看。</p>
 
       <div class="example">
-        <p class="kicker">舉例：10 萬美元訂單</p>
-        <p class="quote">30 → 300 萬<br>32 → 320 萬</p>
-        <p class="explain">同樣 10 萬美元，匯率從 30 變成 32，換回的台幣多了 20 萬。</p>
+        <p class="kicker" data-i18n="tradeKicker">舉例：10 萬美元訂單</p>
+        <p class="quote" data-i18n-html="tradeQuote">30 → 300 萬<br>32 → 320 萬</p>
+        <p class="explain" data-i18n="tradeExplain">同樣 10 萬美元，匯率從 30 變成 32，換回的台幣多了 20 萬。</p>
       </div>
 
       <div class="people">
         <article class="person">
-          <h3>台幣貶值時（例如 30 變 32）</h3>
-          <p>出口商把 10 萬美元換回台幣，會從 300 萬變成 320 萬，帳上收入變多。若國外客戶仍用美元看價格，台灣貨相對比較便宜，<strong>報價更有競爭力</strong>。同一時間，進口原料、零件或設備若用美元付款，就要拿出更多台幣，成本變高。</p>
+          <h3 data-i18n="tradeWeakH">台幣貶值時（例如 30 變 32）</h3>
+          <p data-i18n-html="tradeWeakP">出口商把 10 萬美元換回台幣，會從 300 萬變成 320 萬，帳上收入變多。若國外客戶仍用美元看價格，台灣貨相對比較便宜，<strong>報價更有競爭力</strong>。同一時間，進口原料、零件或設備若用美元付款，就要拿出更多台幣，成本變高。</p>
         </article>
         <article class="person">
-          <h3>台幣升值時（例如 32 變 30）</h3>
-          <p>方向相反。出口商同樣 10 萬美元，換回的台幣從 320 萬變成 300 萬，利潤被壓縮；若不想漲美元售價，競爭力也會變弱。進口原料與設備則比較省台幣。</p>
+          <h3 data-i18n="tradeStrongH">台幣升值時（例如 32 變 30）</h3>
+          <p data-i18n="tradeStrongP">方向相反。出口商同樣 10 萬美元，換回的台幣從 320 萬變成 300 萬，利潤被壓縮；若不想漲美元售價，競爭力也會變弱。進口原料與設備則比較省台幣。</p>
         </article>
       </div>
 
       <div class="callout">
-        <p>很多工廠<strong>兩邊都會碰到</strong>：刀具外銷收美元，同時也可能進口鋼材、刀具毛胚或機器設備。台幣貶值時，出口換匯較有利，進口成本卻上升，最後要看哪一邊金額比較大。</p>
+        <p data-i18n-html="tradeCallout">很多工廠<strong>兩邊都會碰到</strong>：刀具外銷收美元，同時也可能進口鋼材、刀具毛胚或機器設備。台幣貶值時，出口換匯較有利，進口成本卻上升，最後要看哪一邊金額比較大。</p>
       </div>
 
-      <h3 class="subhead">匯損是什麼</h3>
-      <p>報價、出貨、收款常常不是同一天。假設出口商接單時匯率是 30，心裡用 300 萬台幣估這筆 10 萬美元；等到真正收款換匯時匯率變成 28，只換回 280 萬。少掉的 20 萬，就是這筆交易的<strong>匯損</strong>。反過來若收到更多台幣，則是匯兌利益。</p>
+      <h3 class="subhead" data-i18n="fxLossH">匯損是什麼</h3>
+      <p data-i18n-html="fxLossP">報價、出貨、收款常常不是同一天。假設出口商接單時匯率是 30，心裡用 300 萬台幣估這筆 10 萬美元；等到真正收款換匯時匯率變成 28，只換回 280 萬。少掉的 20 萬，就是這筆交易的<strong>匯損</strong>。反過來若收到更多台幣，則是匯兌利益。</p>
 
-      <h3 class="subhead">常見的避險做法</h3>
+      <h3 class="subhead" data-i18n="hedgeH">常見的避險做法</h3>
       <div class="factors">
         <article class="factor">
-          <h3>遠期外匯</h3>
-          <p>先跟銀行約定：幾個月後用某個匯率，把美元換成台幣，或把台幣換成美元。之後市場匯率怎麼跳，這筆約定的換匯價格大致先鎖住，比較不會被匯損嚇到。銀行會收費用或把成本反映在遠期匯率裡。</p>
+          <h3 data-i18n="forwardH">遠期外匯</h3>
+          <p data-i18n="forwardP">先跟銀行約定：幾個月後用某個匯率，把美元換成台幣，或把台幣換成美元。之後市場匯率怎麼跳，這筆約定的換匯價格大致先鎖住，比較不會被匯損嚇到。銀行會收費用或把成本反映在遠期匯率裡。</p>
         </article>
         <article class="factor">
-          <h3>美元存款自然避險</h3>
-          <p>出口收到的美元先放在美元帳戶，之後要付進口原料或設備時，直接用這筆美元支付，不必先換成台幣、再換回美元。進出都用美元，匯率上下對這一段的影響會比較小。這叫自然避險，做法單純，但仍要留意帳戶裡美元夠不夠付。</p>
+          <h3 data-i18n="naturalH">美元存款自然避險</h3>
+          <p data-i18n="naturalP">出口收到的美元先放在美元帳戶，之後要付進口原料或設備時，直接用這筆美元支付，不必先換成台幣、再換回美元。進出都用美元，匯率上下對這一段的影響會比較小。這叫自然避險，做法單純，但仍要留意帳戶裡美元夠不夠付。</p>
         </article>
       </div>
-      <p class="note">避險是在降低不確定性，不是保證賺錢。實際契約、稅務與會計處理，仍要以銀行與會計師的說明為準。</p>
+      <p class="note" data-i18n="hedgeNote">避險是在降低不確定性，不是保證賺錢。實際契約、稅務與會計處理，仍要以銀行與會計師的說明為準。</p>
     </section>
 
     <section class="card" id="foreign">
-      <h2>6. 外資投資對匯率的影響</h2>
-      <p>外資要買台股，口袋裡通常是美元，不能直接拿去台灣交易所付款。所以資金進出台灣時，會先在外匯市場換錢。</p>
+      <h2 data-i18n="hForeign">6. 外資投資對匯率的影響</h2>
+      <p data-i18n="foreignP">外資要買台股，口袋裡通常是美元，不能直接拿去台灣交易所付款。所以資金進出台灣時，會先在外匯市場換錢。</p>
 
-      <div class="flow" aria-label="外資買賣台股與匯率流程">
+      <div class="flow" data-i18n-aria="flowAria" aria-label="外資買賣台股與匯率流程">
         <div class="flow-col">
-          <p class="flow-title up">外資買超、資金匯入</p>
+          <p class="flow-title up" data-i18n="flowInTitle">外資買超、資金匯入</p>
           <ol>
-            <li>外資拿出美元</li>
-            <li>把美元換成新台幣</li>
-            <li>用新台幣買台股</li>
-            <li>市場上搶新台幣的人變多</li>
-            <li>新台幣比較容易升值</li>
+            <li data-i18n="flowIn1">外資拿出美元</li>
+            <li data-i18n="flowIn2">把美元換成新台幣</li>
+            <li data-i18n="flowIn3">用新台幣買台股</li>
+            <li data-i18n="flowIn4">市場上搶新台幣的人變多</li>
+            <li data-i18n="flowIn5">新台幣比較容易升值</li>
           </ol>
         </div>
         <div class="flow-col">
-          <p class="flow-title down">外資賣超、資金匯出</p>
+          <p class="flow-title down" data-i18n="flowOutTitle">外資賣超、資金匯出</p>
           <ol>
-            <li>外資賣掉台股</li>
-            <li>拿到新台幣</li>
-            <li>把新台幣換回美元</li>
-            <li>市場上賣新台幣的人變多</li>
-            <li>新台幣比較容易貶值</li>
+            <li data-i18n="flowOut1">外資賣掉台股</li>
+            <li data-i18n="flowOut2">拿到新台幣</li>
+            <li data-i18n="flowOut3">把新台幣換回美元</li>
+            <li data-i18n="flowOut4">市場上賣新台幣的人變多</li>
+            <li data-i18n="flowOut5">新台幣比較容易貶值</li>
           </ol>
         </div>
       </div>
 
       <aside class="plain-box" aria-labelledby="why-inflow-title">
-        <h3 id="why-inflow-title">為什麼錢匯進來台幣就升值？</h3>
-        <p>把匯率想成台幣的「價格」，就像菜價：買的人多，價錢就漲。外資買台股只能用台幣付錢，所以要先拿美元去換台幣。一大群外資同時來換，市場就變成「想要台幣的人多、想要美元的人少」。台幣被搶著要，就變貴了。例如 1 美元從換 32 元，變成只換 30 元，這就是升值。</p>
-        <p>反過來，外資賣台股要把錢帶回國，就得把台幣換回美元。大家拋售台幣、搶美元，台幣就變便宜，也就是貶值。</p>
-        <div class="supply" aria-label="台幣供需示意">
+        <h3 id="why-inflow-title" data-i18n="whyTitle">為什麼錢匯進來台幣就升值？</h3>
+        <p data-i18n="whyP1">把匯率想成台幣的「價格」，就像菜價：買的人多，價錢就漲。外資買台股只能用台幣付錢，所以要先拿美元去換台幣。一大群外資同時來換，市場就變成「想要台幣的人多、想要美元的人少」。台幣被搶著要，就變貴了。例如 1 美元從換 32 元，變成只換 30 元，這就是升值。</p>
+        <p data-i18n="whyP2">反過來，外資賣台股要把錢帶回國，就得把台幣換回美元。大家拋售台幣、搶美元，台幣就變便宜，也就是貶值。</p>
+        <div class="supply" data-i18n-aria="supplyAria" aria-label="台幣供需示意">
           <div class="supply-card">
-            <p class="supply-kicker up">錢流進台灣</p>
+            <p class="supply-kicker up" data-i18n="supplyInKicker">錢流進台灣</p>
             <div class="supply-bars" aria-hidden="true">
-              <div class="bar-row"><span>想要台幣</span><i class="bar high"></i></div>
-              <div class="bar-row"><span>想要美元</span><i class="bar low"></i></div>
+              <div class="bar-row"><span data-i18n="wantTwd">想要台幣</span><i class="bar high"></i></div>
+              <div class="bar-row"><span data-i18n="wantUsd">想要美元</span><i class="bar low"></i></div>
             </div>
-            <p class="supply-result up">台幣被搶著要 → 升值</p>
+            <p class="supply-result up" data-i18n="supplyInResult">台幣被搶著要 → 升值</p>
           </div>
           <div class="supply-card">
-            <p class="supply-kicker down">錢流出台灣</p>
+            <p class="supply-kicker down" data-i18n="supplyOutKicker">錢流出台灣</p>
             <div class="supply-bars" aria-hidden="true">
-              <div class="bar-row"><span>想要台幣</span><i class="bar low"></i></div>
-              <div class="bar-row"><span>想要美元</span><i class="bar high"></i></div>
+              <div class="bar-row"><span data-i18n="wantTwd">想要台幣</span><i class="bar low"></i></div>
+              <div class="bar-row"><span data-i18n="wantUsd">想要美元</span><i class="bar high"></i></div>
             </div>
-            <p class="supply-result down">台幣被拿去換掉 → 貶值</p>
+            <p class="supply-result down" data-i18n="supplyOutResult">台幣被拿去換掉 → 貶值</p>
           </div>
         </div>
-        <p class="plain-sum">總結：錢流進台灣，台幣被搶著要；錢流出台灣，台幣被拿去換掉。</p>
+        <p class="plain-sum" data-i18n="whySum">總結：錢流進台灣，台幣被搶著要；錢流出台灣，台幣被拿去換掉。</p>
       </aside>
 
       <div class="callout">
-        <p>所以新聞常看到：<strong>外資買賣超、台股與台幣常常同向。</strong>外資買超、台股上漲時，新台幣也容易走強；外資賣超、資金匯出時，新台幣也容易走弱。但不是每天都完全同步，還要看當天其他買賣盤。</p>
+        <p data-i18n-html="foreignCallout">所以新聞常看到：<strong>外資買賣超、台股與台幣常常同向。</strong>外資買超、台股上漲時，新台幣也容易走強；外資賣超、資金匯出時，新台幣也容易走弱。但不是每天都完全同步，還要看當天其他買賣盤。</p>
       </div>
 
       <div class="factors">
         <article class="factor">
-          <h3>美台利差</h3>
-          <p>如果美國利率比台灣高很多，把錢放在美元資產的利息較吸引人，資金比較容易流向美元，新台幣可能承壓。利差縮小或台灣相對利率上升時，方向可能反過來。利差是推力之一，不會單獨決定匯率。</p>
+          <h3 data-i18n="spreadH">美台利差</h3>
+          <p data-i18n="spreadP">如果美國利率比台灣高很多，把錢放在美元資產的利息較吸引人，資金比較容易流向美元，新台幣可能承壓。利差縮小或台灣相對利率上升時，方向可能反過來。利差是推力之一，不會單獨決定匯率。</p>
         </article>
         <article class="factor">
-          <h3>央行進場調節</h3>
-          <p>匯率若一天內晃得太兇，中央銀行可能進場買美元或賣美元，讓波動不要失控。這是調節秩序，不是把匯率永遠釘在某一個數字。看到央行出手，通常代表當天外匯市場特別熱鬧。</p>
+          <h3 data-i18n="cbcH">央行進場調節</h3>
+          <p data-i18n="cbcP">匯率若一天內晃得太兇，中央銀行可能進場買美元或賣美元，讓波動不要失控。這是調節秩序，不是把匯率永遠釘在某一個數字。看到央行出手，通常代表當天外匯市場特別熱鬧。</p>
         </article>
         <article class="factor">
-          <h3>壽險業海外投資</h3>
-          <p>台灣壽險公司會把部分資金投資海外債券等資產，過程中要把新台幣換成美元匯出。這也是資金流出的一種，規模大時會增加美元需求。之後若資金匯回，又會把美元換回新台幣。</p>
+          <h3 data-i18n="lifeH">壽險業海外投資</h3>
+          <p data-i18n="lifeP">台灣壽險公司會把部分資金投資海外債券等資產，過程中要把新台幣換成美元匯出。這也是資金流出的一種，規模大時會增加美元需求。之後若資金匯回，又會把美元換回新台幣。</p>
         </article>
       </div>
     </section>
 
     <section class="card" id="factors">
-      <h2>7. 匯率為什麼會動</h2>
-      <p>把前面幾節收成四個常見原因。每天的漲跌通常是好幾股力量疊在一起。</p>
+      <h2 data-i18n="hFactors">7. 匯率為什麼會動</h2>
+      <p data-i18n="factorsP">把前面幾節收成四個常見原因。每天的漲跌通常是好幾股力量疊在一起。</p>
       <div class="factors">
         <article class="factor">
-          <h3>利率差</h3>
-          <p>哪一邊的利率比較高，資金比較容易流向那邊。美元利率相對較高時，有人會把錢換成美元，新台幣可能因此走貶。</p>
+          <h3 data-i18n="factorRateH">利率差</h3>
+          <p data-i18n="factorRateP">哪一邊的利率比較高，資金比較容易流向那邊。美元利率相對較高時，有人會把錢換成美元，新台幣可能因此走貶。</p>
         </article>
         <article class="factor">
-          <h3>央行政策</h3>
-          <p>中央銀行升降息、在市場上買賣外匯，都會影響貨幣的供需，進而推動匯率。</p>
+          <h3 data-i18n="factorBankH">央行政策</h3>
+          <p data-i18n="factorBankP">中央銀行升降息、在市場上買賣外匯，都會影響貨幣的供需，進而推動匯率。</p>
         </article>
         <article class="factor">
-          <h3>資金流入流出</h3>
-          <p>外資買賣台股、壽險業海外投資，都會先經過換匯。匯入通常支撐新台幣，匯出則相反。</p>
+          <h3 data-i18n="factorFlowH">資金流入流出</h3>
+          <p data-i18n="factorFlowP">外資買賣台股、壽險業海外投資，都會先經過換匯。匯入通常支撐新台幣，匯出則相反。</p>
         </article>
         <article class="factor">
-          <h3>貿易收支</h3>
-          <p>出口多、外匯收入多，市場上的美元供給較充足，對新台幣通常比較有支撐。進口大增、要拿出很多美元時，方向可能相反。</p>
+          <h3 data-i18n="factorTradeH">貿易收支</h3>
+          <p data-i18n="factorTradeP">出口多、外匯收入多，市場上的美元供給較充足，對新台幣通常比較有支撐。進口大增、要拿出很多美元時，方向可能相反。</p>
         </article>
       </div>
     </section>
 
     <section class="card lab" id="lab">
-      <h2>8. 動手算</h2>
-      <p>下面的匯率都可以自己改。預設用舉例基準 <strong>1 美元 ＝ 31 元</strong> 來比較，方便看出升值或貶值。這不是即時匯率。</p>
+      <h2 data-i18n="hLab">8. 動手算</h2>
+      <p data-i18n-html="labP">下面的匯率都可以自己改。預設用舉例基準 <strong>1 美元 ＝ 31 元</strong> 來比較，方便看出升值或貶值。這不是即時匯率。</p>
 
       <div class="field">
-        <label for="usd-amount">美元金額</label>
+        <label for="usd-amount" data-i18n="labUsd">美元金額</label>
         <input id="usd-amount" type="number" inputmode="decimal" min="1" step="1" value="1000">
       </div>
 
       <div class="field">
-        <label for="fx-rate">匯率：1 美元 ＝ 多少新台幣</label>
+        <label for="fx-rate" data-i18n="labRate">匯率：1 美元 ＝ 多少新台幣</label>
         <input id="fx-rate" type="number" inputmode="decimal" min="1" step="0.1" value="31">
       </div>
 
       <div class="field">
-        <label for="fx-slider">用滑桿把匯率從 28 拉到 34</label>
+        <label for="fx-slider" data-i18n="labSlider">用滑桿把匯率從 28 拉到 34</label>
         <div class="slider-row">
-          <span>28（台幣較強）</span>
-          <span>34（台幣較弱）</span>
+          <span data-i18n="labLow">28（台幣較強）</span>
+          <span data-i18n="labHigh">34（台幣較弱）</span>
         </div>
         <input id="fx-slider" type="range" min="28" max="34" step="0.1" value="31" aria-valuemin="28" aria-valuemax="34" aria-valuenow="31">
       </div>
@@ -309,15 +315,15 @@
     </section>
 
     <section class="card" id="quiz">
-      <h2>9. 小測驗</h2>
-      <p>五題選擇題。點一個答案，就會看到對錯與說明。</p>
+      <h2 data-i18n="hQuiz">9. 小測驗</h2>
+      <p data-i18n="quizIntro">五題選擇題。點一個答案，就會看到對錯與說明。</p>
 
       <article class="quiz-item">
         <fieldset>
-          <legend>第 1 題：美元兌新台幣從 30 變成 32，新台幣怎麼了？</legend>
-          <button class="choice" type="button" data-choice="a" aria-pressed="false">升值，因為數字變大了</button>
-          <button class="choice" type="button" data-choice="b" aria-pressed="false">貶值，因為換 1 美元要花更多新台幣</button>
-          <button class="choice" type="button" data-choice="c" aria-pressed="false">沒變，只是銀行改寫法</button>
+          <legend data-i18n="q1">第 1 題：美元兌新台幣從 30 變成 32，新台幣怎麼了？</legend>
+          <button class="choice" type="button" data-choice="a" aria-pressed="false" data-i18n="q1a">升值，因為數字變大了</button>
+          <button class="choice" type="button" data-choice="b" aria-pressed="false" data-i18n="q1b">貶值，因為換 1 美元要花更多新台幣</button>
+          <button class="choice" type="button" data-choice="c" aria-pressed="false" data-i18n="q1c">沒變，只是銀行改寫法</button>
         </fieldset>
         <p class="feedback" hidden></p>
         <p class="explain-box" hidden></p>
@@ -325,10 +331,10 @@
 
       <article class="quiz-item">
         <fieldset>
-          <legend>第 2 題：刀具出口廠商收到美元貨款。若新台幣走貶，換成新台幣通常會？</legend>
-          <button class="choice" type="button" data-choice="a" aria-pressed="false">變多，因為同樣 1 美元可換較多新台幣</button>
-          <button class="choice" type="button" data-choice="b" aria-pressed="false">變少，因為新台幣比較不值錢</button>
-          <button class="choice" type="button" data-choice="c" aria-pressed="false">完全不受匯率影響</button>
+          <legend data-i18n="q2">第 2 題：刀具出口廠商收到美元貨款。若新台幣走貶，換成新台幣通常會？</legend>
+          <button class="choice" type="button" data-choice="a" aria-pressed="false" data-i18n="q2a">變多，因為同樣 1 美元可換較多新台幣</button>
+          <button class="choice" type="button" data-choice="b" aria-pressed="false" data-i18n="q2b">變少，因為新台幣比較不值錢</button>
+          <button class="choice" type="button" data-choice="c" aria-pressed="false" data-i18n="q2c">完全不受匯率影響</button>
         </fieldset>
         <p class="feedback" hidden></p>
         <p class="explain-box" hidden></p>
@@ -336,10 +342,10 @@
 
       <article class="quiz-item">
         <fieldset>
-          <legend>第 3 題：準備出國，新台幣走強（升值）。這時換美元通常？</legend>
-          <button class="choice" type="button" data-choice="a" aria-pressed="false">比較貴，因為台幣變強就要付更多</button>
-          <button class="choice" type="button" data-choice="b" aria-pressed="false">銀行會暫停換匯</button>
-          <button class="choice" type="button" data-choice="c" aria-pressed="false">比較便宜，因為換 1 美元所需的新台幣變少</button>
+          <legend data-i18n="q3">第 3 題：準備出國，新台幣走強（升值）。這時換美元通常？</legend>
+          <button class="choice" type="button" data-choice="a" aria-pressed="false" data-i18n="q3a">比較貴，因為台幣變強就要付更多</button>
+          <button class="choice" type="button" data-choice="b" aria-pressed="false" data-i18n="q3b">銀行會暫停換匯</button>
+          <button class="choice" type="button" data-choice="c" aria-pressed="false" data-i18n="q3c">比較便宜，因為換 1 美元所需的新台幣變少</button>
         </fieldset>
         <p class="feedback" hidden></p>
         <p class="explain-box" hidden></p>
@@ -347,10 +353,10 @@
 
       <article class="quiz-item">
         <fieldset>
-          <legend>第 4 題：一筆 10 萬美元的出口訂單，匯率從 30 變成 32。出口商把美元換回新台幣，金額會？</legend>
-          <button class="choice" type="button" data-choice="a" aria-pressed="false">從 300 萬變成 320 萬，換回來的台幣變多</button>
-          <button class="choice" type="button" data-choice="b" aria-pressed="false">從 320 萬變成 300 萬，換回來的台幣變少</button>
-          <button class="choice" type="button" data-choice="c" aria-pressed="false">維持 300 萬，出口收款不受匯率影響</button>
+          <legend data-i18n="q4">第 4 題：一筆 10 萬美元的出口訂單，匯率從 30 變成 32。出口商把美元換回新台幣，金額會？</legend>
+          <button class="choice" type="button" data-choice="a" aria-pressed="false" data-i18n="q4a">從 300 萬變成 320 萬，換回來的台幣變多</button>
+          <button class="choice" type="button" data-choice="b" aria-pressed="false" data-i18n="q4b">從 320 萬變成 300 萬，換回來的台幣變少</button>
+          <button class="choice" type="button" data-choice="c" aria-pressed="false" data-i18n="q4c">維持 300 萬，出口收款不受匯率影響</button>
         </fieldset>
         <p class="feedback" hidden></p>
         <p class="explain-box" hidden></p>
@@ -358,24 +364,26 @@
 
       <article class="quiz-item">
         <fieldset>
-          <legend>第 5 題：外資大量買台股，並把美元匯入台灣。這時新台幣通常比較容易？</legend>
-          <button class="choice" type="button" data-choice="a" aria-pressed="false">貶值，因為台股上漲會讓台幣變弱</button>
-          <button class="choice" type="button" data-choice="b" aria-pressed="false">升值，因為外資要先把美元換成新台幣</button>
-          <button class="choice" type="button" data-choice="c" aria-pressed="false">完全不動，因為買股票跟匯率無關</button>
+          <legend data-i18n="q5">第 5 題：外資大量買台股，並把美元匯入台灣。這時新台幣通常比較容易？</legend>
+          <button class="choice" type="button" data-choice="a" aria-pressed="false" data-i18n="q5a">貶值，因為台股上漲會讓台幣變弱</button>
+          <button class="choice" type="button" data-choice="b" aria-pressed="false" data-i18n="q5b">升值，因為外資要先把美元換成新台幣</button>
+          <button class="choice" type="button" data-choice="c" aria-pressed="false" data-i18n="q5c">完全不動，因為買股票跟匯率無關</button>
         </fieldset>
         <p class="feedback" hidden></p>
         <p class="explain-box" hidden></p>
       </article>
     </section>
 
-    <p class="series-nav"><a href="../rates/">下一篇：利率入門</a></p>
-    <p class="series-nav"><a href="../learn/">回知識學習</a></p>
+    <p class="series-nav"><a href="../rates/" data-i18n="nextRates">下一篇：利率入門</a></p>
+    <p class="series-nav"><a href="../learn/" data-i18n="backLearn">回知識學習</a></p>
 
     <footer class="foot">
-      <p>本頁是教學說明，數字皆為舉例，不是投資或換匯建議。</p>
-      <p>綜漢 · 匯率入門</p>
+      <p data-i18n="footNote">本頁是教學說明，數字皆為舉例，不是投資或換匯建議。</p>
+      <p data-i18n="footBrand">綜漢 · 匯率入門</p>
     </footer>
   </div>
+  <script src="../learn/i18n.js"></script>
+  <script src="copy.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
