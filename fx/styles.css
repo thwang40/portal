@@ -49,7 +49,8 @@ img {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
   color: inherit;
 }
@@ -125,6 +126,59 @@ h1 {
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
+}
+
+.mast-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lang select {
+  min-height: 44px;
+  max-width: 11.5em;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0f172a;
+  color: var(--ink);
+}
+
+ruby rt {
+  font-size: 0.55em;
+  color: var(--muted);
+}
+
+@media (max-width: 719px) {
+  .mast {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .mast-tools {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .lang span {
+    display: none;
+  }
+
+  h1 {
+    font-size: 26px;
+    letter-spacing: 0.02em;
+  }
 }
 
 .lede,

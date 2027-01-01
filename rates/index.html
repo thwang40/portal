@@ -30,148 +30,154 @@
           </svg>
         </span>
         <div>
-          <p class="eyebrow">經濟學習</p>
-          <h1>利率入門</h1>
+          <p class="eyebrow" data-i18n="eyebrow">知識學習</p>
+          <h1 data-i18n="title">利率入門</h1>
         </div>
       </div>
-      <a class="home-link" href="../">回入口</a>
+      <div class="mast-tools">
+        <label class="lang">
+          <span data-i18n="language">語言</span>
+          <select id="lang" data-i18n-aria="language" aria-label="語言"></select>
+        </label>
+        <a class="home-link" href="../learn/" data-i18n="backLearn">回知識學習</a>
+      </div>
     </header>
 
-    <p class="lede">用白話搞懂利率、升降息，以及它怎麼影響房貸、存款、公司和匯率。本頁所有數字都是<strong>舉例</strong>，方便理解，不是現在的銀行利率或央行牌告。</p>
-    <p class="series-nav"><a href="../fx/">上一篇：匯率入門</a></p>
+    <p class="lede" data-i18n-html="lede">用白話搞懂利率、升降息，以及它怎麼影響房貸、存款、公司和匯率。本頁所有數字都是<strong>舉例</strong>，方便理解，不是現在的銀行利率或央行牌告。</p>
+    <p class="series-nav"><a href="../fx/" data-i18n="prevFx">上一篇：匯率入門</a></p>
 
-    <nav class="toc" aria-label="本頁段落">
-      <a href="#what">什麼是利率</a>
-      <a href="#central">央行</a>
-      <a href="#life">生活影響</a>
-      <a href="#fx">利率與匯率</a>
-      <a href="#real">實質利率</a>
-      <a href="#lab">房貸試算</a>
-      <a href="#quiz">小測驗</a>
+    <nav class="toc" data-i18n-aria="tocAria" aria-label="本頁段落">
+      <a href="#what" data-i18n="tocWhat">什麼是利率</a>
+      <a href="#central" data-i18n="tocCentral">央行</a>
+      <a href="#life" data-i18n="tocLife">生活影響</a>
+      <a href="#fx" data-i18n="tocFx">利率與匯率</a>
+      <a href="#real" data-i18n="tocReal">實質利率</a>
+      <a href="#lab" data-i18n="tocLab">房貸試算</a>
+      <a href="#quiz" data-i18n="tocQuiz">小測驗</a>
     </nav>
 
     <section class="card" id="what">
-      <h2>1. 什麼是利率</h2>
-      <p>利率可以想成<strong>借錢的租金</strong>。房子租給別人，房客要付房租；錢借給別人，借錢的人也要付一筆使用費，這筆費用就是利息，計算的比例就是利率。</p>
+      <h2 data-i18n="hWhat">1. 什麼是利率</h2>
+      <p data-i18n-html="whatP1">利率可以想成<strong>借錢的租金</strong>。房子租給別人，房客要付房租；錢借給別人，借錢的人也要付一筆使用費，這筆費用就是利息，計算的比例就是利率。</p>
       <div class="example">
-        <p class="kicker">舉例</p>
-        <p class="quote">借 100 萬，一年利率 2%</p>
-        <p class="explain">一年利息大約是 100 萬 × 2% ＝ 2 萬元。這就像這筆錢用一年的租金。</p>
+        <p class="kicker" data-i18n="whatKicker">舉例</p>
+        <p class="quote" data-i18n="whatQuote">借 100 萬，一年利率 2%</p>
+        <p class="explain" data-i18n="whatExplain">一年利息大約是 100 萬 × 2% ＝ 2 萬元。這就像這筆錢用一年的租金。</p>
       </div>
-      <p>利率高，代表借錢比較貴、把錢存起來或借出去比較有利息可拿。利率低，借錢比較便宜，但存款利息也比較少。</p>
+      <p data-i18n="whatP2">利率高，代表借錢比較貴、把錢存起來或借出去比較有利息可拿。利率低，借錢比較便宜，但存款利息也比較少。</p>
       <ul>
-        <li>你跟銀行借房貸、信貸，你是付租金的人</li>
-        <li>你把錢定存，銀行是付租金給你的人</li>
+        <li data-i18n="whatLi1">你跟銀行借房貸、信貸，你是付租金的人</li>
+        <li data-i18n="whatLi2">你把錢定存，銀行是付租金給你的人</li>
       </ul>
-      <p class="note">實際貸款還會看信用、擔保品、手續費與還款方式。這裡先看大方向。</p>
+      <p class="note" data-i18n="whatNote">實際貸款還會看信用、擔保品、手續費與還款方式。這裡先看大方向。</p>
     </section>
 
     <section class="card" id="central">
-      <h2>2. 央行與政策利率</h2>
-      <p>一般人接觸的房貸、定存利率，常常跟著央行的政策利率一起動。政策利率像是整個金融市場的「基準租金」。</p>
+      <h2 data-i18n="hCentral">2. 央行與政策利率</h2>
+      <p data-i18n="centralP">一般人接觸的房貸、定存利率，常常跟著央行的政策利率一起動。政策利率像是整個金融市場的「基準租金」。</p>
       <div class="people">
         <article class="person">
-          <h3>台灣：重貼現率</h3>
-          <p>台灣的中央銀行常用<strong>重貼現率</strong>當作代表性政策利率。銀行資金緊的時候，可以用票據向央行融通，這個融通價格就是重貼現率。它一調整，市場上許多存放款利率也容易跟著調整。</p>
+          <h3 data-i18n="twH">台灣：重貼現率</h3>
+          <p data-i18n-html="twP">台灣的中央銀行常用<strong>重貼現率</strong>當作代表性政策利率。銀行資金緊的時候，可以用票據向央行融通，這個融通價格就是重貼現率。它一調整，市場上許多存放款利率也容易跟著調整。</p>
         </article>
         <article class="person">
-          <h3>美國：聯邦基金利率</h3>
-          <p>美國聯準會盯的是<strong>聯邦基金利率</strong>，也就是銀行之間隔夜拆借資金的利率。美國是全球最大經濟體之一，這個利率一變，國際資金常常跟著移動。</p>
+          <h3 data-i18n="usH">美國：聯邦基金利率</h3>
+          <p data-i18n-html="usP">美國聯準會盯的是<strong>聯邦基金利率</strong>，也就是銀行之間隔夜拆借資金的利率。美國是全球最大經濟體之一，這個利率一變，國際資金常常跟著移動。</p>
         </article>
       </div>
       <div class="callout">
-        <p><strong>為什麼要升息？</strong>東西一直漲、通膨偏高時，央行常把利率調高。借錢變貴，大家比較不敢貸款消費或擴張，需求降溫，物價比較不容易繼續狂奔。</p>
+        <p data-i18n-html="hikeCallout"><strong>為什麼要升息？</strong>東西一直漲、通膨偏高時，央行常把利率調高。借錢變貴，大家比較不敢貸款消費或擴張，需求降溫，物價比較不容易繼續狂奔。</p>
       </div>
       <div class="callout">
-        <p><strong>為什麼要降息？</strong>景氣偏弱、大家不敢花錢時，央行常把利率調低。借錢變便宜，企業比較願意投資，家庭比較願意貸款消費，用來刺激景氣。</p>
+        <p data-i18n-html="cutCallout"><strong>為什麼要降息？</strong>景氣偏弱、大家不敢花錢時，央行常把利率調低。借錢變便宜，企業比較願意投資，家庭比較願意貸款消費，用來刺激景氣。</p>
       </div>
-      <p class="note">升降息不是萬靈丹，而且效果通常要一段時間才會慢慢出現。本頁不寫現在的實際利率數字。</p>
+      <p class="note" data-i18n="centralNote">升降息不是萬靈丹，而且效果通常要一段時間才會慢慢出現。本頁不寫現在的實際利率數字。</p>
     </section>
 
     <section class="card" id="life">
-      <h2>3. 升降息對生活的影響</h2>
-      <p>同一波升降息，對借錢的人和存錢的人感受不一樣。下面都用<strong>舉例</strong>數字，方便對照。</p>
+      <h2 data-i18n="hLife">3. 升降息對生活的影響</h2>
+      <p data-i18n-html="lifeP">同一波升降息，對借錢的人和存錢的人感受不一樣。下面都用<strong>舉例</strong>數字，方便對照。</p>
 
-      <h3 class="subhead">房貸月付</h3>
-      <p>假設貸 1,000 萬、分 30 年、本息平均攤還。利率從 2% 升到 3%：</p>
+      <h3 class="subhead" data-i18n="mortH">房貸月付</h3>
+      <p data-i18n="mortP">假設貸 1,000 萬、分 30 年、本息平均攤還。利率從 2% 升到 3%：</p>
       <div class="compare">
         <div class="compare-row">
           <div>
-            <p class="kicker">2% 舉例</p>
-            <p class="from">約 3.7 萬</p>
+            <p class="kicker" data-i18n="mortFromK">2% 舉例</p>
+            <p class="from" data-i18n="mortFrom">約 3.7 萬</p>
           </div>
           <p class="arrow" aria-hidden="true">→</p>
           <div>
-            <p class="kicker">3% 舉例</p>
-            <p class="to">約 4.2 萬</p>
+            <p class="kicker" data-i18n="mortToK">3% 舉例</p>
+            <p class="to" data-i18n="mortTo">約 4.2 萬</p>
           </div>
-          <p class="tag down">每月大約多付 5 千元</p>
+          <p class="tag down" data-i18n="mortTag">每月大約多付 5 千元</p>
         </div>
       </div>
-      <p>30 年下來，總利息也會從大約 331 萬增加到大約 518 萬。升息對房貸族最直接的感覺，就是月付變重。</p>
+      <p data-i18n="mortAfter">30 年下來，總利息也會從大約 331 萬增加到大約 518 萬。升息對房貸族最直接的感覺，就是月付變重。</p>
 
-      <h3 class="subhead">定存利息</h3>
-      <p>同樣 100 萬放一年。利率 1.5% 時，利息大約 1.5 萬；利率升到 2% 時，利息大約 2 萬。升息時，存款族領到的利息通常會增加。</p>
+      <h3 class="subhead" data-i18n="depH">定存利息</h3>
+      <p data-i18n="depP">同樣 100 萬放一年。利率 1.5% 時，利息大約 1.5 萬；利率升到 2% 時，利息大約 2 萬。升息時，存款族領到的利息通常會增加。</p>
 
-      <h3 class="subhead">公司借款成本</h3>
-      <p>例如刀具廠要貸 500 萬買加工設備，分 5 年攤還。利率 2% 時，每月大約 8.8 萬；利率升到 3% 時，每月大約 9.0 萬，總利息也會從大約 26 萬增加到大約 39 萬。設備還是那一台，但借錢的租金變貴，成本就上升。</p>
+      <h3 class="subhead" data-i18n="firmH">公司借款成本</h3>
+      <p data-i18n="firmP">例如刀具廠要貸 500 萬買加工設備，分 5 年攤還。利率 2% 時，每月大約 8.8 萬；利率升到 3% 時，每月大約 9.0 萬，總利息也會從大約 26 萬增加到大約 39 萬。設備還是那一台，但借錢的租金變貴，成本就上升。</p>
 
-      <h3 class="subhead">股市</h3>
-      <p>利率上升時，借錢投資變貴，定存也變得比較有吸引力，部分資金可能離開股市。公司利息負擔加重，獲利也可能被壓縮。所以升息消息出來時，股市有時會先反應、出現震盪。這不是保證漲跌，只是常見的推力之一。</p>
+      <h3 class="subhead" data-i18n="stockH">股市</h3>
+      <p data-i18n="stockP">利率上升時，借錢投資變貴，定存也變得比較有吸引力，部分資金可能離開股市。公司利息負擔加重，獲利也可能被壓縮。所以升息消息出來時，股市有時會先反應、出現震盪。這不是保證漲跌，只是常見的推力之一。</p>
 
-      <h3 class="subhead">債券價格與利率反向</h3>
-      <p>債券像一張「約定以後付你固定利息」的借據。假設你手上有一張舊債券，每年固定領 2 萬。後來市場利率上升，新發行的債券可以領到更多利息，舊債券就不那麼吸引人，想賣掉通常只能降價求售。所以常聽到：<strong>利率上升，既有債券價格下跌；利率下降，既有債券價格上漲。</strong></p>
+      <h3 class="subhead" data-i18n="bondH">債券價格與利率反向</h3>
+      <p data-i18n-html="bondP">債券像一張「約定以後付你固定利息」的借據。假設你手上有一張舊債券，每年固定領 2 萬。後來市場利率上升，新發行的債券可以領到更多利息，舊債券就不那麼吸引人，想賣掉通常只能降價求售。所以常聽到：<strong>利率上升，既有債券價格下跌；利率下降，既有債券價格上漲。</strong></p>
     </section>
 
     <section class="card" id="fx">
-      <h2>4. 利率與匯率</h2>
-      <p>利率不只影響借貸，也會牽動匯率。上一篇講過外資買賣台股要先換匯；利率差則是另一股推動資金流動的力量。</p>
+      <h2 data-i18n="hFx">4. 利率與匯率</h2>
+      <p data-i18n="fxP">利率不只影響借貸，也會牽動匯率。上一篇講過外資買賣台股要先換匯；利率差則是另一股推動資金流動的力量。</p>
 
       <aside class="plain-box" aria-labelledby="why-spread-title">
-        <h3 id="why-spread-title">為什麼美台利差會影響台幣？</h3>
-        <p>把利率想成「把錢放在那邊的租金收入」。如果美國那邊的利率比台灣高一截，有人會覺得把錢換成美元、放在美國資產比較划算。大家拿台幣去換美元，市場上想要美元的人變多、想要台幣的人變少，台幣就比較容易變便宜，也就是貶值。</p>
-        <p>反過來，如果利差縮小，或台灣相對利率上升，資金比較沒那麼急著換成美元，台幣的壓力也可能減輕。利差是推力之一，不會單獨決定匯率，還要看外資、貿易和央行調節。</p>
-        <p class="plain-sum">總結：哪邊利率比較吸引人，資金比較容易流向哪邊；錢離開台灣，台幣比較容易走貶。</p>
+        <h3 id="why-spread-title" data-i18n="whyTitle">為什麼美台利差會影響台幣？</h3>
+        <p data-i18n="whyP1">把利率想成「把錢放在那邊的租金收入」。如果美國那邊的利率比台灣高一截，有人會覺得把錢換成美元、放在美國資產比較划算。大家拿台幣去換美元，市場上想要美元的人變多、想要台幣的人變少，台幣就比較容易變便宜，也就是貶值。</p>
+        <p data-i18n="whyP2">反過來，如果利差縮小，或台灣相對利率上升，資金比較沒那麼急著換成美元，台幣的壓力也可能減輕。利差是推力之一，不會單獨決定匯率，還要看外資、貿易和央行調節。</p>
+        <p class="plain-sum" data-i18n="whySum">總結：哪邊利率比較吸引人，資金比較容易流向哪邊；錢離開台灣，台幣比較容易走貶。</p>
       </aside>
 
-      <p>匯率的升貶怎麼看、對進出口有什麼影響，可以回到上一篇：<a href="../fx/">匯率入門</a>。</p>
+      <p><span data-i18n="fxBack">匯率的升貶怎麼看、對進出口有什麼影響，可以回到上一篇：</span><a href="../fx/" data-i18n="fxLink">匯率入門</a>。</p>
     </section>
 
     <section class="card" id="real">
-      <h2>5. 名目利率與實質利率</h2>
-      <p>銀行寫在合約上的，通常是<strong>名目利率</strong>。真正有感的，還要看物價有沒有一起漲。</p>
+      <h2 data-i18n="hReal">5. 名目利率與實質利率</h2>
+      <p data-i18n-html="realP">銀行寫在合約上的，通常是<strong>名目利率</strong>。真正有感的，還要看物價有沒有一起漲。</p>
       <div class="example">
-        <p class="kicker">舉例</p>
-        <p class="quote">名目利率 2%，通膨 3%</p>
-        <p class="explain">實質利率大約是 2% − 3% ＝ −1%。利息雖然有領到，購買力卻可能變少。</p>
+        <p class="kicker" data-i18n="whatKicker">舉例</p>
+        <p class="quote" data-i18n="realQuote">名目利率 2%，通膨 3%</p>
+        <p class="explain" data-i18n="realExplain">實質利率大約是 2% − 3% ＝ −1%。利息雖然有領到，購買力卻可能變少。</p>
       </div>
-      <p>所以看到定存利率變高，也要順便問：東西是不是漲得更快？下一篇會談<strong>通膨</strong>，把物價這件事講清楚。</p>
+      <p data-i18n-html="realAfter">所以看到定存利率變高，也要順便問：東西是不是漲得更快？下一篇會談<strong>通膨</strong>，把物價這件事講清楚。</p>
     </section>
 
     <section class="card lab" id="lab">
-      <h2>6. 房貸試算</h2>
-      <p>拉動貸款金額、年限與利率，看看每月還款和總利息怎麼變。利率範圍是 1% 到 5%。這是本息平均攤還的教學試算，數字皆為舉例。</p>
+      <h2 data-i18n="hLab">6. 房貸試算</h2>
+      <p data-i18n="labP">拉動貸款金額、年限與利率，看看每月還款和總利息怎麼變。利率範圍是 1% 到 5%。這是本息平均攤還的教學試算，數字皆為舉例。</p>
 
       <div class="field">
-        <label for="loan-amount">貸款金額（元）</label>
+        <label for="loan-amount" data-i18n="labAmount">貸款金額（元）</label>
         <input id="loan-amount" type="number" inputmode="numeric" min="1000000" max="20000000" step="100000" value="10000000">
-        <input id="loan-amount-slider" type="range" min="1000000" max="20000000" step="100000" value="10000000" aria-label="貸款金額滑桿">
+        <input id="loan-amount-slider" type="range" min="1000000" max="20000000" step="100000" value="10000000" data-i18n-aria="labAmountAria" aria-label="貸款金額滑桿">
       </div>
 
       <div class="field">
-        <label for="loan-years">貸款年限</label>
+        <label for="loan-years" data-i18n="labYears">貸款年限</label>
         <input id="loan-years" type="number" inputmode="numeric" min="10" max="30" step="1" value="30">
-        <input id="loan-years-slider" type="range" min="10" max="30" step="1" value="30" aria-label="貸款年限滑桿">
+        <input id="loan-years-slider" type="range" min="10" max="30" step="1" value="30" data-i18n-aria="labYearsAria" aria-label="貸款年限滑桿">
       </div>
 
       <div class="field">
-        <label for="loan-rate">年利率（%）</label>
+        <label for="loan-rate" data-i18n="labRate">年利率（%）</label>
         <input id="loan-rate" type="number" inputmode="decimal" min="1" max="5" step="0.1" value="2">
         <div class="slider-row">
           <span>1%</span>
           <span>5%</span>
         </div>
-        <input id="loan-rate-slider" type="range" min="1" max="5" step="0.1" value="2" aria-label="房貸利率滑桿">
+        <input id="loan-rate-slider" type="range" min="1" max="5" step="0.1" value="2" data-i18n-aria="labRateAria" aria-label="房貸利率滑桿">
       </div>
 
       <div class="result" aria-live="polite">
@@ -182,15 +188,15 @@
     </section>
 
     <section class="card" id="quiz">
-      <h2>7. 小測驗</h2>
-      <p>五題選擇題。點一個答案，就會看到對錯與說明。</p>
+      <h2 data-i18n="hQuiz">7. 小測驗</h2>
+      <p data-i18n="quizIntro">五題選擇題。點一個答案，就會看到對錯與說明。</p>
 
       <article class="quiz-item">
         <fieldset>
-          <legend>第 1 題：利率最接近下面哪一個比喻？</legend>
-          <button class="choice" type="button" data-choice="a" aria-pressed="false">股票每天的收盤價</button>
-          <button class="choice" type="button" data-choice="b" aria-pressed="false">借錢的租金</button>
-          <button class="choice" type="button" data-choice="c" aria-pressed="false">美元可以換多少台幣</button>
+          <legend data-i18n="q1">第 1 題：利率最接近下面哪一個比喻？</legend>
+          <button class="choice" type="button" data-choice="a" aria-pressed="false" data-i18n="q1a">股票每天的收盤價</button>
+          <button class="choice" type="button" data-choice="b" aria-pressed="false" data-i18n="q1b">借錢的租金</button>
+          <button class="choice" type="button" data-choice="c" aria-pressed="false" data-i18n="q1c">美元可以換多少台幣</button>
         </fieldset>
         <p class="feedback" hidden></p>
         <p class="explain-box" hidden></p>
@@ -198,10 +204,10 @@
 
       <article class="quiz-item">
         <fieldset>
-          <legend>第 2 題：物價漲太快、通膨偏高時，央行比較常怎麼做？</legend>
-          <button class="choice" type="button" data-choice="a" aria-pressed="false">升息，讓借錢變貴，幫需求降溫</button>
-          <button class="choice" type="button" data-choice="b" aria-pressed="false">降息，鼓勵大家多借錢消費</button>
-          <button class="choice" type="button" data-choice="c" aria-pressed="false">把利率永遠固定，完全不調整</button>
+          <legend data-i18n="q2">第 2 題：物價漲太快、通膨偏高時，央行比較常怎麼做？</legend>
+          <button class="choice" type="button" data-choice="a" aria-pressed="false" data-i18n="q2a">升息，讓借錢變貴，幫需求降溫</button>
+          <button class="choice" type="button" data-choice="b" aria-pressed="false" data-i18n="q2b">降息，鼓勵大家多借錢消費</button>
+          <button class="choice" type="button" data-choice="c" aria-pressed="false" data-i18n="q2c">把利率永遠固定，完全不調整</button>
         </fieldset>
         <p class="feedback" hidden></p>
         <p class="explain-box" hidden></p>
@@ -209,10 +215,10 @@
 
       <article class="quiz-item">
         <fieldset>
-          <legend>第 3 題：房貸利率上升，貸款金額與年限不變時，每月還款通常會？</legend>
-          <button class="choice" type="button" data-choice="a" aria-pressed="false">變少，因為銀行想鼓勵貸款</button>
-          <button class="choice" type="button" data-choice="b" aria-pressed="false">完全不變，房貸跟利率無關</button>
-          <button class="choice" type="button" data-choice="c" aria-pressed="false">變多，因為借錢的租金變貴</button>
+          <legend data-i18n="q3">第 3 題：房貸利率上升，貸款金額與年限不變時，每月還款通常會？</legend>
+          <button class="choice" type="button" data-choice="a" aria-pressed="false" data-i18n="q3a">變少，因為銀行想鼓勵貸款</button>
+          <button class="choice" type="button" data-choice="b" aria-pressed="false" data-i18n="q3b">完全不變，房貸跟利率無關</button>
+          <button class="choice" type="button" data-choice="c" aria-pressed="false" data-i18n="q3c">變多，因為借錢的租金變貴</button>
         </fieldset>
         <p class="feedback" hidden></p>
         <p class="explain-box" hidden></p>
@@ -220,10 +226,10 @@
 
       <article class="quiz-item">
         <fieldset>
-          <legend>第 4 題：市場利率上升時，手上既有債券的價格通常會？</legend>
-          <button class="choice" type="button" data-choice="a" aria-pressed="false">上漲，因為利率和債券價格同向</button>
-          <button class="choice" type="button" data-choice="b" aria-pressed="false">下跌，因為舊債券的固定利息顯得比較不吸引人</button>
-          <button class="choice" type="button" data-choice="c" aria-pressed="false">立刻變成零</button>
+          <legend data-i18n="q4">第 4 題：市場利率上升時，手上既有債券的價格通常會？</legend>
+          <button class="choice" type="button" data-choice="a" aria-pressed="false" data-i18n="q4a">上漲，因為利率和債券價格同向</button>
+          <button class="choice" type="button" data-choice="b" aria-pressed="false" data-i18n="q4b">下跌，因為舊債券的固定利息顯得比較不吸引人</button>
+          <button class="choice" type="button" data-choice="c" aria-pressed="false" data-i18n="q4c">立刻變成零</button>
         </fieldset>
         <p class="feedback" hidden></p>
         <p class="explain-box" hidden></p>
@@ -231,23 +237,26 @@
 
       <article class="quiz-item">
         <fieldset>
-          <legend>第 5 題：名目利率 2%、通膨 3% 時，實質利率大約是？</legend>
-          <button class="choice" type="button" data-choice="a" aria-pressed="false">−1%，購買力可能不增反減</button>
-          <button class="choice" type="button" data-choice="b" aria-pressed="false">5%，兩個數字直接相加</button>
-          <button class="choice" type="button" data-choice="c" aria-pressed="false">2%，通膨可以忽略</button>
+          <legend data-i18n="q5">第 5 題：名目利率 2%、通膨 3% 時，實質利率大約是？</legend>
+          <button class="choice" type="button" data-choice="a" aria-pressed="false" data-i18n="q5a">−1%，購買力可能不增反減</button>
+          <button class="choice" type="button" data-choice="b" aria-pressed="false" data-i18n="q5b">5%，兩個數字直接相加</button>
+          <button class="choice" type="button" data-choice="c" aria-pressed="false" data-i18n="q5c">2%，通膨可以忽略</button>
         </fieldset>
         <p class="feedback" hidden></p>
         <p class="explain-box" hidden></p>
       </article>
     </section>
 
-    <p class="series-nav"><a href="../fx/">回上一篇：匯率入門</a></p>
+    <p class="series-nav"><a href="../fx/" data-i18n="backFx">回上一篇：匯率入門</a></p>
+    <p class="series-nav"><a href="../learn/" data-i18n="backLearn">回知識學習</a></p>
 
     <footer class="foot">
-      <p>本頁是教學說明，數字皆為舉例，不是貸款、存款或投資建議。</p>
-      <p>綜漢 · 利率入門</p>
+      <p data-i18n="footNote">本頁是教學說明，數字皆為舉例，不是貸款、存款或投資建議。</p>
+      <p data-i18n="footBrand">綜漢 · 利率入門</p>
     </footer>
   </div>
+  <script src="../learn/i18n.js"></script>
+  <script src="copy.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

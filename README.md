@@ -6,7 +6,7 @@
 
 網站設了 `noindex`，可加到手機主畫面當 App 使用。推上 `main` 後，GitHub Actions 會部署到 GitHub Pages。
 
-另有公開的教學頁「匯率入門」：<https://thwang40.github.io/portal/fx/>，以及「利率入門」：<https://thwang40.github.io/portal/rates/>。內容是靜態說明，數字皆為舉例，不串即時匯率或利率。
+另有公開的「知識學習」子入口：<https://thwang40.github.io/portal/learn/>。目前收錄「匯率入門」<https://thwang40.github.io/portal/fx/> 與「利率入門」<https://thwang40.github.io/portal/rates/>。新增分類或文章時，改 `learn/catalog.js` 即可。內容是靜態說明，數字皆為舉例，不串即時匯率或利率。
 
 ## 新增或修改 App
 
