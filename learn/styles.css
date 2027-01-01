@@ -1,0 +1,36 @@
+.home-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(19, 28, 49, 0.8);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.learn-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.learn-card .card-link {
+  padding-right: 0;
+}
+
+.group[data-cat="econ"],
+.learn-card[data-cat="econ"] {
+  --accent: #fbbf24;
+}
+
+@media (max-width: 719px) {
+  .mast {
+    flex-direction: row;
+    align-items: center;
+  }
+}
