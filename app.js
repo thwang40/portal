@@ -563,13 +563,23 @@
       return link;
     }
 
+    function tracksProgress(app) {
+      return Boolean(window.PortalProgress && window.PortalProgress.identifyApp(app));
+    }
+
+    function openAppUrl(app) {
+      const url = String((app && app.url) || "").trim();
+      if (url) location.assign(url);
+    }
+
     function makeCard(app) {
+      const tracked = tracksProgress(app);
       const card = document.createElement("article");
       card.className = "card";
       card.tabIndex = 0;
-      card.dataset.kind = window.PortalProgress ? window.PortalProgress.identifyApp(app) : "";
+      card.dataset.kind = tracked ? window.PortalProgress.identifyApp(app) : "";
       card.dataset.cat = String(app.category || "");
-      card.setAttribute("aria-label", app.name + "，查看學習進度");
+      card.setAttribute("aria-label", tracked ? app.name + "，查看學習進度" : "開啟 " + app.name);
 
       const main = document.createElement("div");
       main.className = "card-link";
@@ -581,32 +591,38 @@
       const name = document.createElement("span");
       name.className = "name";
       name.textContent = String(app.name);
-      const rank = document.createElement("span");
-      rank.className = "rank-pill";
-      const info = window.PortalProgress
-        ? window.PortalProgress.progressFor(app, { signedIn: cloudState().signedIn })
-        : null;
-      rank.textContent = info && info.rank ? info.rank.label : "新手";
-      nameRow.append(name, rank);
+      nameRow.append(name);
+      if (tracked) {
+        const rank = document.createElement("span");
+        rank.className = "rank-pill";
+        const info = window.PortalProgress.progressFor(app, { signedIn: cloudState().signedIn });
+        rank.textContent = info && info.rank ? info.rank.label : "新手";
+        nameRow.append(rank);
+      }
       const desc = document.createElement("span");
       desc.className = "desc";
       desc.textContent = String(app.description || "");
       const hint = document.createElement("span");
       hint.className = "sr-only";
-      hint.textContent = "（查看學習進度）";
+      hint.textContent = tracked ? "（查看學習進度）" : "（開啟）";
       body.append(nameRow, desc, hint);
       main.append(makeIcon(app), body);
       card.append(main, makeOpenLink(app), makeProgress(app));
 
+      function activateCard() {
+        if (tracked) openDetail(app, card);
+        else openAppUrl(app);
+      }
+
       card.addEventListener("click", (event) => {
         if (event.target.closest("a, button, textarea, input, form, label")) return;
-        openDetail(app, card);
+        activateCard();
       });
       card.addEventListener("keydown", (event) => {
         if (event.key !== "Enter" && event.key !== " ") return;
         if (event.target !== card) return;
         event.preventDefault();
-        openDetail(app, card);
+        activateCard();
       });
       return card;
     }

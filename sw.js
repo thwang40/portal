@@ -1,5 +1,5 @@
 /* 入口的殼層快取。改預載清單或加密資料格式時把 CACHE 版本號加一。 */
-const CACHE = "portal-v9";
+const CACHE = "portal-v10";
 const ASSETS = [
   "./",
   "./index.html",
