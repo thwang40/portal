@@ -125,10 +125,62 @@
     });
   });
 
+  const VOICE_KEY = "thwang.learn.voice";
+
+  function currentVoice() {
+    try {
+      const saved = localStorage.getItem(VOICE_KEY);
+      if (saved === "en" || saved === "zh-TW") return saved;
+    } catch (error) {}
+    return "en";
+  }
+
+  function syncTracks() {
+    const video = document.querySelector("#lesson-video");
+    if (!video || !i18n) return;
+    const lang = i18n.lang;
+    const prefix = currentVoice() === "zh-TW" ? "lesson-zh" : "lesson-en";
+    Array.from(video.querySelectorAll("track")).forEach((track) => {
+      const next = prefix + "." + track.srclang + ".vtt";
+      if (!track.src.endsWith(next)) track.src = next;
+    });
+    Array.from(video.textTracks).forEach((track) => {
+      track.mode = track.language === lang ? "showing" : "disabled";
+    });
+  }
+
+  function applyVoice(voice, restart) {
+    const video = document.querySelector("#lesson-video");
+    if (!video) return;
+    const file = voice === "zh-TW" ? "lesson-zh.mp4" : "lesson-en.mp4";
+    const source = video.querySelector("source");
+    document.querySelectorAll(".voice-switch button").forEach((button) => {
+      button.setAttribute("aria-pressed", button.dataset.voice === voice ? "true" : "false");
+    });
+    if (source && !source.getAttribute("src").endsWith(file)) {
+      source.setAttribute("src", file);
+      video.load();
+    } else if (restart) {
+      video.currentTime = 0;
+    }
+    syncTracks();
+  }
+
   function refresh() {
     render();
+    applyVoice(currentVoice(), false);
     document.querySelectorAll(".quiz-item").forEach((item, index) => paintQuiz(item, quizzes[index]));
   }
+
+  document.querySelectorAll(".voice-switch button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const voice = button.dataset.voice;
+      try {
+        localStorage.setItem(VOICE_KEY, voice);
+      } catch (error) {}
+      applyVoice(voice, true);
+    });
+  });
 
   refresh();
   if (i18n) i18n.mount(document.querySelector("#lang"), copy, refresh);

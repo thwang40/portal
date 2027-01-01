@@ -40,8 +40,8 @@ jobs:
           mkdir -p _site/icons _site/fx _site/rates _site/learn
           cp index.html styles.css app.js progress.js cloud.js apps.enc.json manifest.webmanifest sw.js favicon.svg .nojekyll _site/
           cp icons/* _site/icons/
-          cp fx/index.html fx/styles.css fx/app.js fx/copy.js fx/favicon.svg _site/fx/
-          cp rates/index.html rates/styles.css rates/app.js rates/copy.js rates/favicon.svg _site/rates/
+          cp fx/index.html fx/styles.css fx/app.js fx/copy.js fx/favicon.svg fx/poster.jpg fx/lesson-en.mp4 fx/lesson-zh.mp4 fx/lesson-en.zh-TW.vtt fx/lesson-en.en.vtt fx/lesson-en.id.vtt fx/lesson-en.ja.vtt fx/lesson-zh.zh-TW.vtt fx/lesson-zh.en.vtt fx/lesson-zh.id.vtt fx/lesson-zh.ja.vtt _site/fx/
+          cp rates/index.html rates/styles.css rates/app.js rates/copy.js rates/favicon.svg rates/poster.jpg rates/lesson-en.mp4 rates/lesson-zh.mp4 rates/lesson-en.zh-TW.vtt rates/lesson-en.en.vtt rates/lesson-en.id.vtt rates/lesson-en.ja.vtt rates/lesson-zh.zh-TW.vtt rates/lesson-zh.en.vtt rates/lesson-zh.id.vtt rates/lesson-zh.ja.vtt _site/rates/
           cp learn/index.html learn/styles.css learn/app.js learn/catalog.js learn/copy.js learn/i18n.js learn/favicon.svg _site/learn/
           # Keep blocking leaked app URL paths. Firebase project IDs such as
           # nh-study-sync are allowed; the 撿角日語 app path is not.

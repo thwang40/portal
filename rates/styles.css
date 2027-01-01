@@ -181,6 +181,69 @@ ruby rt {
   }
 }
 
+.lesson-video {
+  margin-top: 18px;
+}
+
+.lesson-video h2 {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.voice-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.voice-switch button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #0f172a;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.voice-switch button[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.lesson-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 16px;
+}
+
+.video-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.text-version {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(19, 28, 49, 0.55);
+  padding: 4px 12px 8px;
+}
+
+.text-version > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--gold);
+}
+
 .lede,
 .note,
 .hint {

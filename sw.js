@@ -1,5 +1,5 @@
 /* 入口的殼層快取。改預載清單或加密資料格式時把 CACHE 版本號加一。 */
-const CACHE = "portal-v10";
+const CACHE = "portal-v11";
 const ASSETS = [
   "./",
   "./index.html",
@@ -19,12 +19,30 @@ const ASSETS = [
   "./fx/app.js",
   "./fx/copy.js",
   "./fx/favicon.svg",
+  "./fx/poster.jpg",
+  "./fx/lesson-en.zh-TW.vtt",
+  "./fx/lesson-en.en.vtt",
+  "./fx/lesson-en.id.vtt",
+  "./fx/lesson-en.ja.vtt",
+  "./fx/lesson-zh.zh-TW.vtt",
+  "./fx/lesson-zh.en.vtt",
+  "./fx/lesson-zh.id.vtt",
+  "./fx/lesson-zh.ja.vtt",
   "./rates/",
   "./rates/index.html",
   "./rates/styles.css",
   "./rates/app.js",
   "./rates/copy.js",
   "./rates/favicon.svg",
+  "./rates/poster.jpg",
+  "./rates/lesson-en.zh-TW.vtt",
+  "./rates/lesson-en.en.vtt",
+  "./rates/lesson-en.id.vtt",
+  "./rates/lesson-en.ja.vtt",
+  "./rates/lesson-zh.zh-TW.vtt",
+  "./rates/lesson-zh.en.vtt",
+  "./rates/lesson-zh.id.vtt",
+  "./rates/lesson-zh.ja.vtt",
   "./learn/",
   "./learn/index.html",
   "./learn/styles.css",
@@ -73,6 +91,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   if (isAuthCdn(url) || url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith(".mp4")) return;
 
   event.respondWith(
     (async () => {

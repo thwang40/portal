@@ -297,4 +297,14 @@ window.RATES_COPY = {
     ja: "このページは学習用です。数字はすべて例で、ローン、預金、投資の助言ではありません。",
   },
   footBrand: { "zh-TW": "綜漢 · 利率入門", en: "Portal · Interest Rates", id: "Portal · Suku bunga", ja: "ポータル · 金利入門" },
+  videoTitle: { "zh-TW": "三分鐘講解", en: "Three-minute lesson", id: "Pelajaran 3 menit", ja: "3分の説明" },
+  videoNote: {
+    "zh-TW": "影片可全螢幕播放。字幕會跟著上面的語言切換。",
+    en: "The video can play fullscreen. Captions follow the language selected above.",
+    id: "Video bisa layar penuh. Subtitle ikut bahasa di atas.",
+    ja: "動画は全画面で見られます。字幕は上の言語に合わせます。",
+  },
+  textVersion: { "zh-TW": "看文字版", en: "Read the text version", id: "Lihat versi teks", ja: "文字の説明を見る" },
+  voiceEn: { "zh-TW": "English 語音", en: "English voice", id: "Suara English", ja: "英語の音声" },
+  voiceZh: { "zh-TW": "中文語音", en: "Chinese voice", id: "Suara Mandarin", ja: "中国語の音声" },
 };
