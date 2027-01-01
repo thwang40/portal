@@ -107,7 +107,7 @@
     card.className = "card learn-card";
     card.href = String(article.url);
     card.dataset.cat = String(article.category || "");
-    card.setAttribute("aria-label", t("openArticle", { name: articleName(article) }));
+    card.setAttribute("aria-label", t("openArticle", { name: articleName(article).replace(/<[^>]+>/g, "") }));
 
     const main = document.createElement("div");
     main.className = "card-link";
