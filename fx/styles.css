@@ -605,6 +605,16 @@ input[type="range"] {
   font-size: 16px;
 }
 
+.series-nav {
+  margin: 14px 0 0;
+}
+
+.series-nav a,
+.card a {
+  color: #7dd3fc;
+  font-weight: 700;
+}
+
 .foot {
   margin-top: 28px;
   padding-top: 16px;
