@@ -1,5 +1,5 @@
 /* 入口的殼層快取。改預載清單或加密資料格式時把 CACHE 版本號加一。 */
-const CACHE = "portal-v5";
+const CACHE = "portal-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -13,6 +13,11 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
+  "./fx/",
+  "./fx/index.html",
+  "./fx/styles.css",
+  "./fx/app.js",
+  "./fx/favicon.svg",
 ];
 
 function isAuthCdn(url) {
@@ -65,6 +70,9 @@ self.addEventListener("fetch", (event) => {
         const cached = await cache.match(request);
         if (cached) return cached;
         if (request.mode === "navigate") {
+          if (url.pathname.includes("/fx")) {
+            return (await cache.match("./fx/index.html")) || (await cache.match("./fx/"));
+          }
           return (await cache.match("./index.html")) || (await cache.match("./"));
         }
         throw error;

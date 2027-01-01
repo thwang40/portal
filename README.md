@@ -6,6 +6,8 @@
 
 網站設了 `noindex`，可加到手機主畫面當 App 使用。推上 `main` 後，GitHub Actions 會部署到 GitHub Pages。
 
+另有一頁公開的教學頁「匯率入門」：<https://thwang40.github.io/portal/fx/>。內容是靜態說明，數字皆為舉例，不串即時匯率。
+
 ## 新增或修改 App
 
 明文目錄不放在這個公開倉庫裡，預設在倉庫外面：
